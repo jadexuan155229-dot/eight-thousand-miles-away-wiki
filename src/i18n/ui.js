@@ -131,6 +131,7 @@ const en = {
   /* ---------- 全站檢索（site-search.jsx） ---------- */
   檢索: 'Search', 全站檢索: 'Search the site', '全站檢索（/）': 'Search the site (/)',
   '檢索人物、事件、地點、文庫……': 'Search the whole site', // 手機上輸入框窄，占位語從簡；所查諸類見框下說明
+  '檢索人物、事件、地點……': 'Search the site', // 頁頭假檢索框之占位語
   檢索結果: 'Search results', 人物: 'Characters', 地點: 'Places', 年號: 'Era', 正文: 'Text',
   '{n} 條結果': ({ n }) => pl(n, 'result'), 未檢得: 'No results', 再多打一兩個字母: 'Type a letter or two more',
   '文庫正文載入中……': 'Loading the library text…',

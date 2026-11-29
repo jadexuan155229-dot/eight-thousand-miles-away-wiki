@@ -3431,15 +3431,17 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
           </h1>
         </div>
         {/* 全站檢索：居頁頭右上角（絕對定位，不入導航之 flex）——導航諸行本已排滿：中文手機、1024 寬、
-            英文手機與 1280 寬處再添一鈕即各多折一行；右上角各寬皆空。鈕上「查」字小方標同各頁檢索框左端那一枚；
-            寬屏另出「檢索」二字與 / 鍵提示，窄屏只出小方標。/ 與 Ctrl／Cmd K 亦可打開。
+            英文手機與 1280 寬處再添一鈕即各多折一行；右上角各寬皆空。
+            寬屏（≥900）作一枚「假檢索框」：底色、邊框、左端「查」字小方標、占位語皆同各頁檢索框，右端注 / 鍵——
+            一眼即知是檢索、且分量與頁頭諸鈕相稱；中屏只出「查 檢索」；窄屏只出小方標。點之、/ 與 Ctrl／Cmd K 皆打開檢索框。
             DOM 置導航之前：Tab 順序隨視覺，先右上、後導航 */}
         <button type="button" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"
           aria-label={t("全站檢索")} title={t("全站檢索（/）")} className="site-search-btn"
-          style={{ color: T.muted, border: `1px solid ${T.line}`, fontFamily: en ? '"Literata EN", "Songti SC", serif' : "JingHuaLaoSong", letterSpacing: en ? "0.02em" : undefined, "--hm-focus": T.accent }}>
+          style={{ background: T.panel, color: T.muted, border: `1px solid ${T.line}`, "--hm-focus": T.accent }}>
           <span aria-hidden="true" className="ss-tag" style={{ background: T.accent, color: T.onAccent, fontFamily: "HuiwenZhengKai" }}>查</span>
-          <span aria-hidden="true" className="ss-btn-label">{t("檢索")}</span>
-          <kbd aria-hidden="true" className="ss-btn-key" style={{ color: T.muted, border: `1px solid ${T.line}` }}>/</kbd>
+          <span aria-hidden="true" className="ss-btn-label" style={{ fontFamily: en ? '"Literata EN", "Songti SC", serif' : "JingHuaLaoSong", letterSpacing: en ? "0.02em" : "0.2em" }}>{t("檢索")}</span>
+          <span aria-hidden="true" className="ss-btn-ph" style={{ fontFamily: en ? '"Literata EN", "Songti SC", serif' : "HuiwenZhengKai" }}>{t("檢索人物、事件、地點……")}</span>
+          <kbd aria-hidden="true" className="ss-btn-key" style={{ color: T.muted, border: `1px solid ${T.line}`, background: T.bg }}>/</kbd>
         </button>
         <nav className={locale === "en" ? "nav-en" : undefined} aria-label={t("站內導航")} lang={locale} style={{ display: "flex", flexWrap: "wrap", gap: 4, marginLeft: "auto" }}>
           {/* 末一籤按語言而異、同指 #/about：英文作 About（交代唐代背景與剑三來源），中文作「凡例」（說明站上體例，fanli.jsx） */}

@@ -1437,14 +1437,14 @@ html[data-skin="paper"] .texture-test-sm .items-baseline {
   position: absolute;
   top: 12px;
   right: 28px;
+  box-sizing: border-box;
+  height: 31px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: none;
+  gap: 10px;
   border-radius: 3px;
-  padding: 4px 6px 4px 5px;
-  font-size: 12.5px;
-  letter-spacing: 0.2em;
+  padding: 0 6px 0 6px;
+  font-size: 13px;
   cursor: pointer;
   transition: color .15s, border-color .15s;
 }
@@ -1456,25 +1456,48 @@ html[data-skin="paper"] .texture-test-sm .items-baseline {
   outline-offset: 2px;
 }
 .site-search-btn .ss-tag {
-  width: 17px;
-  height: 17px;
-  font-size: 11px;
+  width: 19px;
+  height: 19px;
+  font-size: 12px;
+}
+/* 寬屏：假檢索框——占位語居中段、/ 鍵貼右端，框寬同各頁檢索框（220 起） */
+.ss-btn-label {
+  display: none;
+}
+.ss-btn-ph {
+  min-width: 168px;
+  text-align: left;
+  letter-spacing: 0.04em;
 }
 .ss-btn-key {
   font: 11px/1 "Literata EN", serif;
   border-radius: 2px;
-  padding: 1px 4px 2px;
+  padding: 2px 5px 3px;
   letter-spacing: 0;
+}
+/* 中屏：標題與右上角之間地方不夠放一枚假框，只出「查 檢索」，大小同頁頭諸鈕 */
+@media (max-width: 899px) {
+  .site-search-btn {
+    gap: 7px;
+    padding: 0 10px 0 6px;
+  }
+  .ss-btn-label {
+    display: inline;
+  }
+  .ss-btn-ph,
+  .ss-btn-key {
+    display: none;
+  }
 }
 /* 窄屏：只出小方標，貼右上角 */
 @media (max-width: 599px) {
   .site-search-btn {
     top: 6px;
     right: 14px;
-    padding: 4px;
+    height: 27px; /* 6 + 27 = 33，距副題（34 起）留一線，不相壓 */
+    padding: 0 3px;
   }
-  .ss-btn-label,
-  .ss-btn-key {
+  .ss-btn-label {
     display: none;
   }
 }
