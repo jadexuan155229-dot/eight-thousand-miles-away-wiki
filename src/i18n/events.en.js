@@ -83,11 +83,9 @@ export const eventsEn = {
   "阿玉亡故":
     "A-Yu died.",
   // 728
-  "阿辉被岚川夫妇收留（按：原编年此条与「在奈良出生」并系一年，而岚川云生年经作者更正为724，收留之年仍从原文728，作者已确认无误）":
-    "Ahui was taken in by the Lanchuan couple.",
   "开元十六年，宣康（黍梁）于巢县成婚，翌年得一子；有他在，妻子温饱、不忧税赋——籍贯人口悉上报留档，此即后来高垣按档寻访之据":
     "In the sixteenth year of Kaiyuan Xuan Kang (Shuliang) married in Chao County, and had a son the next year; with him there, his wife was fed and clothed and never worried about taxes. The household’s registration and members were all reported and kept on file, and this was what Gao Yuan later went by when he traced them through the records.",
-  "靖彦于奈良西郊宅后河边救起重伤漂流的少年斥候，夫妇照料收留；赵盈贞以早夭幼弟之名为其命名「辉」——「这就是了，人间哪…没有无端相逢」。阿辉自此为岚川家帮工护院，待之如家人无二；两年间带幼年岚川云跑遍林野，以九宫桩石授其轻功底子":
+  "靖彦于奈良西郊宅后河边救起重伤漂流的少年斥候，夫妇照料收留；赵盈贞以早夭幼弟之名为其命名「辉」——「这就是了，人间哪…没有无端相逢」。阿辉自此为岚川家帮工护院，待之如家人无二；两年间带幼年岚川云跑遍林野，以九宫桩石授其轻功底子（按：原编年此条与「在奈良出生」并系一年，而岚川云生年经作者更正为724，收留之年仍从原文728，作者已确认无误）":
     "On the riverbank behind his house in the western outskirts of Nara, Jingyan pulled out a badly wounded young scout who had drifted downstream, and he and his wife nursed him and took him in; Zhao Yingzhen named him Hui, after a little brother of hers who had died young: “There it is. In this world… no meeting comes without a reason.” From then on Ahui worked for the Lanchuan household and guarded it, and was treated no differently from family; for two years he took the young Lanchuan Yun all over the woods and fields, and on nine-palace stepping posts taught her the foundations of qinggong.",
   "端午，洛阳南市，程凯救下被掳的幼年沈含英（右腕被刺伤留疤）；程广见其颈间玉坠，带程凯入程府":
     "The Duanwu festival, at Luoyang’s Southern Market: Cheng Kai rescued the young Shen Hanying from kidnappers (a stab wound to his right wrist left a scar); Cheng Guang saw the jade pendant at his neck and took Cheng Kai into the Cheng household.",
@@ -218,8 +216,8 @@ export const eventsEn = {
     "The hidden thread: dragging him away, Gao Qian found Lu Yuming still breathing. He did not finish him, nor take him to the Jishu Bureau, but carried him back to the old Persian family in the west of the city where he had been lodging, and never spoke of it after (to change his story he would have had to strip Lanchuan Yun of her kill and admit to giving up the credit on the spot). Gao Qian died in 745, and the secret went into the grave with him.",
   "暗线：陆羽鸣困居长安——无籍无过所，恐累收留之家，回教即受疑；教中知情者仅陆危楼（作者定）":
     "The hidden thread: Lu Yuming trapped in Chang’an. He had no household registration and no travel pass, feared bringing trouble on the family that sheltered him, and would fall under suspicion the moment he went back to the order; in the order, only Lu Weilou knew.",
-  "岚川云以陆羽鸣的萨珊玛瑙印石论功，得出阵即有「杀获」的嘉奖（时剿杀明教徒甚众，未逐一查验）；印石此后留在她手上":
-    "Lanchuan Yun claimed the kill with Lu Yuming’s Sasanian agate seal, and was commended for a kill on her very first sortie (so many Mingjiao followers had been killed that no one checked them one by one); the seal stayed in her hands from then on.",
+  "岚川云以陆羽鸣的萨珊玛瑙印石论功，得出阵即有「杀获」的嘉奖（时剿杀明教徒甚众，未逐一查验）；印石此后留在她手上；这是她军旅生涯第一笔杀获":
+    "Lanchuan Yun claimed the kill with Lu Yuming’s Sasanian agate seal, and was commended for a kill on her very first sortie (so many Mingjiao followers had been killed that no one checked them one by one); the seal stayed in her hands from then on. It was the first kill to her credit in her military career.",
   "闵方城撞见薛直 修马蹄":
     "Xue Zhi came upon Min Fangcheng trimming a horse’s hooves.",
   "稻谷入仓祭，曼冉带男童主祭，受寨民尊崇，称男童为「圣童」":
