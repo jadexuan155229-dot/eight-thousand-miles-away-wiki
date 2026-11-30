@@ -67,6 +67,8 @@ export const eventsEn = {
   "冬，高垣高堑兄弟为叔父家所弃，雪夜负幼弟跋涉，黎明遭狼群围咬；黍梁（宣康）链刃退狼救下二人，安置远门沟——「路呢，有。不过要卖命的。」「但凡可以谋生，不怕。都好过冻毙风雪。」":
     "Winter. Abandoned by their uncle’s family, the brothers Gao Yuan and Gao Qian struggled through the snow at night, the elder carrying the younger on his back, and at dawn were set upon by a pack of wolves; Shuliang (Xuan Kang) drove the wolves off with his chain blade, saved them and settled them in Yuanmen Gully: “A road? There is one. But you have to sell your life for it.” “So long as it’s a living, we’re not afraid. Anything is better than freezing to death in the snow.”",
   // 724
+  "岚川云出生":
+    "Lanchuan Yun was born.",
   "高垣受训参试，三回方入凌雪阁（绊在机关与鸟不归的杂念上）；入门后力道刚劲而身法总不及，侦讯之敏见长，归入机枢府，从识字学起——训练、外勤，懂规矩，耐严刑":
     "Gao Yuan trained and sat the trials, and got into the Lingxue Pavilion only at the third attempt (tripped up by the mechanisms, and by stray thoughts in the Birds-Never-Return, the Pavilion’s steep trial forest). Once in, his strength was hard and forceful but his footwork never quite enough; his gift was for interrogation, and he was assigned to the Jishu Bureau, where he began by learning to read: training, field work, knowing the rules, enduring harsh interrogation.",
   // 725
@@ -1047,6 +1049,8 @@ export const eventsEn = {
     "First month of the first year of Baoying: Hou Xiyi “crossed the river north of Qingzhou and joined Tian Shengong and Neng Yuanhao at Yanzhou” (Zizhi tongjian).",
   "孟雪萦赶去城外交战处敛父遗骨，全了丧礼；与夏明沧返宗门，柳戎置办车马自请同行一程；途中孟雪萦心力交瘁、高热腹痛，暂居荒村空房，夏明沧出外寻药，柳戎救邻人回来时杀死来劫孟雪萦的匪盗，然其受惊，孩儿终究未能保下——醒转时还叫夏明沧不要责怪柳戎；返宗门后细心照料，又请老萨满医治，缓缓养了半年方复原（约至762年秋）":
     "Meng Xueying hurried to the battlefield outside the city to gather her father’s bones and gave him full funeral rites; she went back to the school with Xia Mingcang, and Liu Rong got carts and horses together and asked to go part of the way with them. On the road Meng Xueying, worn out in body and mind, ran a high fever with pains in her belly, and they stopped for a while in an empty house in an abandoned village; Xia Mingcang went out to look for medicine, and Liu Rong, coming back from rescuing a neighbour, killed bandits who had come to seize Meng Xueying, but she had had a fright, and in the end the child could not be saved. When she came to she still told Xia Mingcang not to blame Liu Rong; back at the school he cared for her closely, and also asked an old shaman to treat her, and she slowly recovered over half a year (until about the autumn of 762).",
+  "建卯月，河东军乱杀邓景山，代州刺史辛云京为河东节度，张光晟继为代州刺史；绛州王元振杀李国贞，屯翼城之镇西北庭行营兵杀节度使荔非元礼（荔非承烈族弟），推白孝德；翼城属绛州，薛褚族地（《通鉴》卷222）":
+    "The Jianmao month: the Hedong Army mutinied and killed Deng Jingshan; Xin Yunjing, Prefect of Daizhou, became Military Commissioner of Hedong, and Zhang Guangsheng succeeded him as Prefect of Daizhou. At Jiangzhou, Wang Yuanzhen killed Li Guozhen, and the Zhenxi and Beiting field army stationed at Yicheng killed its Military Commissioner, Lifei Yuanli (a younger clan cousin of Lifei Chenglie’s), and put up Bai Xiaode in his place; Yicheng lay in Jiangzhou, the home ground of Xue Chu’s clan (Zizhi tongjian, juan 222).",
   "闵方城、岚川云驯捕野马【夏日牧场】；关岳与民女陶氏成婚":
     "Min Fangcheng and Lanchuan Yun broke in wild horses (“The Summer Pasture”); Guan Yue married the young woman of the Tao family.",
   "宝应元年五月，以侯希逸为平卢、青、淄等六州节度，「由是青州节度有平卢之号」（《通鉴》）——平卢之名移于青州，营州故地不复（底色：孟父推立之节度、为之断后而死之城，名号与土地自此脱钩；大历年间朝廷追赠孟父，无人接旨）":
