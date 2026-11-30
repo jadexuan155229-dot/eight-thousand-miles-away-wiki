@@ -1,5 +1,15 @@
 # 更新记录
 
+## 2026-11-30
+
+### 邱鸿「玉刀牌」得号缘起（作者定，Notion 先改，此处随之）
+
+只动 `wiki-data.js` 一条事件与其英译；不改渲染层，不动人物档案。
+
+- **756.5E 嘉山之战**：句末补「也在此期间河北文人称其「玉刀牌」，始有此号」。邱鸿名号「北地清俊 · 玉刀牌」此前只在档案里，得号缘起只见于原稿《重看人物、军队体系/狄、邱、樊》（「得名于常山战阵 书院人之口」）与作者手改的镜像文件；Notion 事件库同条已先补（Notion 用“”，站点照年表体例作「」）。
+- **英文**：`events.en.js` 同条重新以新中文为键，句末补 It was in this period, too, that the literati of Hebei began calling him the Jade Blade-and-Shield, and the name stuck.（名号照 T0 表 Jade Blade-and-Shield）。
+- 原稿镜像（`_设定/`）随后据此重跑。
+
 ## 2026-11-29
 
 ### 页头检索入口改作「假检索框」
