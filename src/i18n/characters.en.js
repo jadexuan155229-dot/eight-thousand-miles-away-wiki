@@ -623,7 +623,7 @@ export const charactersEn = {
   chengyu: {
     name: 'Cheng Yu',
     zi: 'Zhenluo',
-    birthplace: 'Beiting Grand Protectorate, Tingzhou, Longyou Circuit',
+    birthplace: 'Beiting Grand Protectorate, Tingzhou, Longyou Circuit; later Luoyang',
     gloss: 'The courtesy name Zhenluo 镇洛, “guarding Luoyang”, was chosen by Cheng Kai: Cheng Feng, of a line of frontier generals, privately did not want his son to suffer the frontier again, and Cheng Kai, knowing his mind, wished only that he might always guard Luoyang; but it could not change his fate. His Persian name is آسمون (Asemoon), “sky”.',
     profile: {
       '官职身份': 'Cheng Feng’s eldest son, born in an army camp, long with the Tang army learning beside his father. He entered the Tiance Command in 763; in 772, after asking again and again, he was at last allowed to lead a small troop escorting an imperial envoy to Beiting, as Vice Commandant (a post, not an honorary rank). For the next twenty years he never came home: when Beiting fell in 790 he fell back with Yang Xigu to hold Xizhou, and in 792 he fell at Xizhou.',
@@ -756,6 +756,8 @@ export const charactersEn = {
   }, // 薛坚
   qinhui: {
     name: 'Qin Hui',
+    zi: 'Yingque',
+    birthplace: 'Chang’an, Jingji Circuit',
     profile: {
       '官职身份': 'A woman soldier of the Tiance Command, niece of Qin Yiyan. She came to know Di Yuanke at the joint military exercises of 752; they loved each other, apart, with letters passing between the Northern Capital and the Eastern Capital. In the bloody fighting for the Tiance Command’s city in 756 she broke out with her uncle and died of her wounds (in the second or third month of 756).',
       '武学': 'Mounted archery and cavalry fighting.',
@@ -778,7 +780,7 @@ export const charactersEn = {
   litingshen: {
     name: 'Li Tingshen',
     zi: 'Hongjuan',
-    birthplace: 'Chang’an, Jingji Circuit',
+    birthplace: 'Chang’an / Taiyuan',
     gloss: 'Shen 深 is depth and subtlety (Book of Changes, “Xici”: only the deep can understand the will of all under heaven); jun 隽 is rich meat (Shuowen), and by extension talk “rich and long-lasting” (Book of Han, Biography of Kuai Tong) and the finest of the wise (Renwu zhi, on Zhang Liang): so jun answers shen, with hong 弘, “broad”, to widen its depth.',
     profile: {
       '官职身份': 'Before the war an Administrator of the Military Service Section at the side of the strategist Zhu Jianqiu, called “Administrator Li”; after the war, back at the Command, of the principal fourth rank, upper grade, Senior Commandant of Light Chariots and General of Loyal Valour, serving as a Commander in the Tiance Command. After 765 he was often lent to Lingzhou to manage its army; a few years after Cheng Kai was gone he begged leave to retire and went home to care for his old father’s last years. Never once in his life did he follow his own wishes, and yet, of all his comrades in arms, he alone reached high office and was both loyal and filial, and lived long, and died well.',
@@ -903,7 +905,7 @@ export const charactersEn = {
   }, // 陆隐
   luxiao: {
     name: 'Lu Xiao',
-    birthplace: 'the Western Regions',
+    birthplace: 'the Central Plains',
     gloss: 'فرزین (Farzīn): “wise, sagacious, precious”, readable as “the wise one”; also the name of the queen-like piece in the old Persian chess (shatranj), carrying both strength and wisdom. The name is taken in the sense of “knowing, learned, wise”, answering to the Chinese xiao 晓.',
     profile: {
       '官职身份': 'A full member of the Mingjiao (from 741). A man of the central plains whose father served in the Court of State Ceremonial; early on he went with his father to Anxi and lived at Kucha, learning Persian so that one day he could take over his father’s post, and the Mingjiao’s preaching platform at the foot of the Holy Mountain became the place where he practised it (he first came into contact with the order in 736). Lu Nanxin’s pupil and Lu Wanyue’s friend; later Māneli’s partner.',
@@ -1109,7 +1111,7 @@ export const charactersEn = {
   shenhanying: {
     name: 'Shen Hanying',
     zi: 'Canrong',
-    birthplace: 'Chang’an county, Yongzhou (Jingzhao Prefecture), Jingji Circuit',
+    birthplace: 'Wanhua Valley (raised in the school)',
     gloss: 'Book of Songs, “Odes of Zheng”, “Lambskin Coat”: “The lambskin coat is glossy, its three trimmings (ying 英) shine (can 粲). That man there is the flower of the realm.” The Mao preface: “‘Lambskin Coat’ criticises the court: it speaks of the gentlemen of old to admonish the court of its day.” So can 粲 is matched with ying 英. The poem praises a gentleman, and reproaches a court that has no loyal ministers.',
     profile: {
       '官职身份': 'Eldest senior brother among this story’s Wanhua characters. In the tenth month of 747 he went with his master to the Tiance Command as Attending Physician, and went back to the school in 749; when war came he brought his juniors to help at the front again.',
@@ -1166,7 +1168,7 @@ export const charactersEn = {
   jiangli: {
     name: 'Jiang Li',
     zi: 'Zhihua',
-    birthplace: 'the outskirts of Chang’an (an orphan, rescued and brought back by people of Wanhua Valley)',
+    birthplace: 'Wanhua Valley (an orphan from the outskirts of Chang’an, rescued and brought back by people of the Valley)',
     gloss: 'Li 蓠 is a fragrant herb of old. Shuowen: jiangli is the miwu herb. Sima Xiangru, “Fu on the Shanglin Park”: “covered with jiangli”. Lu Ji of the Western Jin, “Imitating ‘Green, Green the Grass by the River’”: “Lush, lush the jiangli grass, shining (yiyao 熠燿) it grows by the river.” Yiyao is brightness, like something fluttering in the wind. Zhi 芷 speaks of its fragrance, and hua 华 answers its light.',
     profile: {
       '官职身份': 'Army physician. Later she settled by the Qingzhou Flower Sea, teaching the foundations to the junior disciples of the Zhengyi rank. Chen Ruihe’s wife.',
@@ -1523,7 +1525,7 @@ export const charactersEn = {
     },
     anecdotes: [
     ],
-  }, // 鲁雅
+  }, // 若雅
   maneili: {
     name: 'Māneli',
     birthplace: 'the Western Regions',
@@ -1687,7 +1689,7 @@ export const charactersEn = {
   }, // 岚川靖彦（日文读法 Arashikawa Yasuhiko 只在名號一行出）
   linyeshi: {
     name: 'Hayashi Kyōya',
-    birthplace: 'Japan',
+    birthplace: 'Japan; later the Tiance Command',
     gloss: 'Hayashi Kyōya. “余は彼の燈火の海を渡り來て”: I have come across the sea from the far shore of the lamplight. Crossing the sea is the note that runs through the Lanchuan family, and through Kyōya too.',
     profile: {
       '官职身份': 'Of Wanhua Valley, Xu Qiusheng’s pupil; Lanchuan Yun’s adopted son. At first Xu Qiusheng’s medicine boy.',
