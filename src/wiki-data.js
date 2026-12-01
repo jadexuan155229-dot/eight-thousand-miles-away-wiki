@@ -891,7 +891,7 @@ export const CHARACTERS = [
   {
     id: "luweilou", name: "陆危楼", zi: "", belong: ["明教", "西域", "波斯"], birth: 680, death: null,
     birthplace: "波斯（祖上丝路商贾，避魏晋之乱西迁定居）", pin: "", epithet: "", hao: "",
-    gloss: "（生年680依人设文档；Notion 档案库未著录此人，俟作者补入。）",
+    gloss: "（生年680依人设文档。）",
     profile: F(
       "琐罗亚斯德教「影月」长老。景龙元年（707）立明教，为教主；开元二十三年（735）前后教势臻于顶峰。",
       "", "", "", "", "", "", ""
@@ -1067,7 +1067,7 @@ export const CHARACTERS = [
     profile: F("唐门中人。", "", "", "", "", "", "", ""),
   },
   {
-    id: "tangqingyang", name: "唐青阳", zi: "", belong: ["唐门"], birth: 722, death: null,
+    id: "tangqingyang", name: "唐青阳", zi: "", names: [["本名", "青阳纪"]], belong: ["唐门"], birth: 722, death: null,
     birthplace: "剑南道 眉州 青神县（青衣水北）", pin: "", epithet: "", hao: "",
     gloss: "青阳是其本姓，入门出师后以此代名，冠唐姓。青阳姓以黄帝之子玄嚣（号青阳）为始祖：《史记》载玄嚣降居江水，后人以青阳为氏；司马贞《索隐》：「江水、若水皆在蜀。」《读史方舆纪要》：蜀中以青衣名江者凡三，其一在青神，以蚕丛氏衣青而教民农事。顾颉刚推测青阳氏传说或始于蜀地而后附会黄帝体系——青阳氏很可能最早是居于青衣江北岸的部族，青衣人之一支；山南水北为阳，故得名「青阳」。本名纪。《说文·糸部》：「纪，丝别也。」理丝时找出丝头，把丝一根根分开理清，是蚕户人家顺手取的字；纪又是纲纪、是记——他记得营里每个兵的名字，程铎营里的军纪是他讲给兵听的。出师时弃之，以青阳代名。",
     profile: F(
@@ -1155,7 +1155,7 @@ export const CHARACTERS = [
     profile: F("南诏商人。", "", "", "", "", "", "", ""),
   },
   {
-    id: "duanshao", name: "段韶", zi: "夔石", belong: ["段氏"], birth: null, death: null,
+    id: "duanshao", name: "段韶", zi: "夔石", belong: ["南诏", "段氏"], birth: null, death: null,
     birthplace: "", pin: "", epithet: "", hao: "",
     gloss: "韶，虞舜時音樂名。夔，虞舜典樂之官。石，石磬。《書·舜典》：“帝曰：‘夔！命汝典樂……’夔曰：‘予擊石拊石，百獸率舞。‘“",
     profile: F("南诏段氏，大军将段俭魏子侄。751 年西洱河之役在南诏一方，是程铎、天策在南诏一侧的镜像人物；766 年立《南诏德化碑》时在列。大理段氏自述出于段俭魏一系（待核）。", "", "", "", "", "", "", ""),
@@ -1233,7 +1233,7 @@ export const CHARACTERS = [
   /* —— 万花「医渡组·藏之名山」：依《医渡组》与《朱鹭·叶添灯》两份人设故事文本增補；生年悉依 Notion 档案库，卒年库中未著者从文本明文 —— */
   {
     id: "shenhanying", name: "沈含英", zi: "粲容", belong: ["万花"], birth: 724, death: 756,
-    birthplace: "京畿道 雍州（京兆府）长安县", pin: "蔼", epithet: "", hao: "",
+    birthplace: "门派（万花谷）", pin: "蔼", epithet: "", hao: "",
     gloss: "《詩·鄭風·羔裘》：「羔裘晏兮，三英粲兮。彼其之子，邦之彦兮。」《毛诗序》：「《羔裘》，刺朝也。言古之君子以风其朝也。」因将「粲」与「英」相应。此一首为赞美士诗，讽朝无忠臣。",
     profile: F(
       "本文中万花人物的大师兄。747年十月随师父至天策府为侍医，749年返门中；战乱再带师弟妹来援前线。",
@@ -1290,7 +1290,7 @@ export const CHARACTERS = [
   },
   {
     id: "jiangli", name: "江蓠", zi: "芷华", belong: ["万花"], birth: 736, death: null,
-    birthplace: "长安城郊（孤女，为万花谷中人救助带回）", pin: "慧", epithet: "", hao: "",
+    birthplace: "门派（万花谷；长安城郊孤女，为谷中人救助带回）", pin: "慧", epithet: "", hao: "",
     gloss: "蓠，古香草也。《说文》：江蘺蘼芜。司马相如《上林赋》：被以江蘺。西晋陆机《拟青青河畔草》：「靡靡江离草，熠燿生河侧。」熠燿，光彩，犹飘扬貌。以「芷」言其香，「华」应其光。",
     profile: F(
       "军医。后在晴昼海旁安住，引授正意弟子修习基础。陈瑞和妻。",
@@ -1916,7 +1916,7 @@ export const EVENTS = [
   { year: 763, month: 10, seq: "D", fac: ["天策", "唐军"], loc: ["长安"], title: "吐蕃入长安，程锋出援迟滞", chars: ["chengfeng"] },
   { year: 770, month: 12, seq: null, fac: ["天策"], loc: ["洛阳"], tloc: { xiangjing: "天策府/北邙山", litingshen: "天策府/北邙山" }, title: "程凯病故。自府城告破留下伤病不愈，四十七岁危重，到那时候才、或者说不得不渐渐跟自己和解——名字、家族、命运种种。程锋曾提出接回家中安养，他不听；项旌为校尉，到他寝房外站岗，看人病重觉得心里不安。程凯去后几年，李庭深上书乞骸骨", chars: ["chengkai", "lanchuanyun", "chengfeng", "xiangjing", "litingshen"] },
   { year: 771, month: null, seq: null, fac: ["天策", "唐军"], loc: ["梁州"], title: "程凯亡后，程锋领命往山南西道，镇梁州，以御京师；程宇随其去（此处待定，可能删去）。梁州是入蜀的北门：程铎若如待定稿所写闲置成都，兄弟二人隔一条金牛道，一在门口，一在门里", chars: ["chengfeng", "chengyu"] },
-  { year: 772, month: 8, seq: null, fac: ["天策", "唐军"], loc: ["北庭"], tloc: { chengfeng: "梁州" }, title: "程宇得知吐蕃陷河陇、西北尽在其手，屡屡请命，终得率一小队护送诏使赴北庭（是年诏赐北庭曹令忠姓李，史），为果毅都尉，此后音讯断绝", chars: ["chengyu", "chengfeng"] },
+  { year: 772, month: 8, seq: null, fac: ["天策", "唐军"], loc: ["北庭"], title: "程宇得知吐蕃陷河陇、西北尽在其手，屡屡请命，终得率一小队护送诏使赴北庭（是年诏赐北庭曹令忠姓李，史），为果毅都尉，此后音讯断绝", chars: ["chengyu"] },
   { year: 790, month: 5, seq: null, fac: ["天策", "唐军"], loc: ["北庭", "西州"], title: "北庭陷落，程宇随杨袭古退守西州——出兵后十八年未得归返", chars: ["chengyu"] },
   { year: 792, month: null, seq: null, fac: ["天策", "唐军"], loc: ["西州"], title: "程宇殉于西州", chars: ["chengyu"] },
   /* —— 以下增補：明教／西域线（依《西域组》人设文本与 Notion 陆晚月页编年；736陆晓入教一处从文档析为「736初接触／741正式入教」并注明） —— */
@@ -1938,7 +1938,7 @@ export const EVENTS = [
   { year: 739, month: 9, seq: "A", fac: ["明教", "天策", "凌雪阁"], loc: ["长安"], tloc: { luwanyue: null }, title: "秋，大光明寺事件：天策受命，与少林及凌雪阁围剿明教于长安西市义宁坊大光明寺。事前谋划调兵极其隐秘，主动请命赴长安的陆羽鸣仍于一间馆驿周围发现端倪、摸至天策众将集会处，而为时已迟——岚川云穷追，又有凌雪一重保障，使其折戟；陆晚月与岚川云视角皆以为其被高堑当场杀死，实则失踪，此后滞留中原十六年。陆南信因事不在城内，赶回城下时被戒严当夜部署城楼的少年程凯射穿右肘，伤未妥治，筋骨挛缩，无以用双刀", chars: ["luyuming", "luwanyue", "lunanxin", "lanchuanyun", "chengkai", "gaoyuan", "gaoqian"] },
   { year: 740, month: null, seq: null, add: true, fac: ["明教"], loc: ["西域"], title: "陆晚月成为「影月」旗下小杀手", chars: ["luwanyue"] },
   { year: 741, month: null, seq: null, add: true, fac: ["明教"], loc: ["安西-龟兹"], title: "陆晓成为明教正式教众", chars: ["luxiao"] },
-  { year: 742, month: null, seq: null, fac: ["明教", "天策"], loc: ["西域-龙门"], title: "龙门再遇：陆晚月见师父的萨珊玛瑙印石在岚川云身上，二人大打出手；交谈中岚川云复述陆羽鸣临终音节（印石是否交还待定），陆晚月携音节回西域，陆南信认出为亡魂过桥之问（后半句与答句唯其知之；陆南信何时得闻，系年未定：742／750）；同年，陆隐遇天宝改元大赦获释，回归杀手小队", chars: ["luwanyue", "lanchuanyun", "luyin", "lunanxin", "luyuming"] },
+  { year: 742, month: null, seq: null, fac: ["明教", "天策"], loc: ["西域-龙门"], title: "龙门再遇：陆晚月见师父的萨珊玛瑙印石在岚川云身上，二人大打出手；交谈中岚川云复述陆羽鸣临终音节（印石是否交还待定），陆晚月携音节回西域（陆南信得闻、认出为亡魂过桥之问，系年暂定750，见750条）；同年，陆隐遇天宝改元大赦获释，回归杀手小队", chars: ["luwanyue", "lanchuanyun", "luyin", "lunanxin", "luyuming"] },
   { year: 745, month: null, seq: null, fac: ["明教", "红衣教", "天策"], loc: ["西域-龙门"], title: "岚川云再至西域，处置红衣教之乱；陆晚月探查龙门红衣教魔鬼城，两人再遇；岚川云以弓弦扼杀陆隐", chars: ["luwanyue", "lanchuanyun", "luyin"] },
   { year: 747, month: 9, seq: null, fac: ["明教"], loc: ["西域"], title: "伽罕巴尔节，玛奈丽随村人往圣山途中被吐蕃游骑掳走", chars: ["maneili"] },
   { year: 756, month: 7, seq: "A", fac: ["明教", "天策"], loc: ["长安"], title: "六七月间，陆晚月自潼关谷地救岚川云至长安城郊，置宅其地——宅中重逢滞留中原十六年的师父陆羽鸣；岚川云大体康复之际，并遇晁衡一行（按：作者编年一处作「756年秋」，当指康复遇晁衡之时；兹从 Notion 系于六七月）", chars: ["luwanyue", "lanchuanyun", "luyuming"] },
@@ -1954,7 +1954,7 @@ export const EVENTS = [
   { year: 743, month: null, seq: null, fac: ["天策"], loc: ["洛阳"], title: "龙飞大营换防，程凯以攒了数年的饷钱欲赎姗娘（昔年爱护过他的歌伎），岚川云代他进歌楼寻人，未果——「好心是他的事，走与不走，走得走不得，却是我的事」；程凯又自往城郊寻阿玉的坟，未得", chars: ["chengkai", "lanchuanyun"] },
   { year: 746, month: null, seq: null, fac: ["天策", "凌雪阁"], loc: ["长安", "洛阳", "凌雪太白山"], title: "岚川云回长安顺路见了高垣一面，而后返洛；程凯与岚川云遍寻城郊坟岗，仍认不出阿玉葬处，遂以西北军功所得赏赐为她立衣冠冢，二人同访，互相讲述旧事（741年程凯曾问程广，程广亦不知）", chars: ["lanchuanyun", "chengkai", "gaoyuan"] },
   { year: 747, month: null, seq: null, fac: ["天策", "平民"], loc: ["长安"], title: "岚川靖彦多年忧思苦劳，病重；程凯同岚川云回长安探望——靖彦见那青年将军，心中了然，眼带欣慰，临终问女儿「当年你说逝者不安，如今可以想想，他们安了没有，你又安了没有」，又言「东归渡海之事，要在于你了」；身故后程凯协助处置丧仪，陪伴宽解（同年，程凯生父程广殁于小勃律之役——安西与长安，同一年）", chars: ["lanchuanyun", "chengkai", "jingyan"] },
-  { year: 750, month: null, seq: null, fac: ["天策", "明教"], loc: ["西域", "南诏"], title: "岚川云三去西域（750–752），随杨宁会明教求和解（杨宁明教受掌），程凯同行；程凯见陆南信（互动待定）；陆南信得闻陆羽鸣临终音节或在此时（系年未定：742／750）；而后征南诏、天一教等", chars: ["lanchuanyun", "chengkai", "lunanxin", "luwanyue"] },
+  { year: 750, month: null, seq: null, fac: ["天策", "明教"], loc: ["西域", "南诏"], title: "岚川云三去西域（750–752），随杨宁会明教求和解（杨宁明教受掌），程凯同行；程凯见陆南信（互动待定）；陆南信得闻陆羽鸣临终音节，认出为亡魂过桥之问（后半句与答句唯其知之；系年暂定750）；而后征南诏、天一教等", chars: ["lanchuanyun", "chengkai", "lunanxin", "luwanyue"] },
   { year: 751, month: 11, seq: null, fac: ["天策"], loc: ["蜀中"], title: "冬，岚川云随天策征南诏入蜀；次年仲夏班师，秋归府，与程凯成婚（成婚事详752年秋条）（按：年纪文本作「752年夏赴蜀中」，作者已定从 Notion：751年十一月入蜀、752年五月班师）", chars: ["lanchuanyun"] },
   { year: 756, month: 6, seq: "B", fac: ["天策", "红衣教", "明教"], loc: ["潼关"], title: "枫华谷红衣教事：五月起岚川云、齐晟率残军与狼牙对峙潼关，擒操兽女玛奈丽；岚川云以陆晚月之药致其假死脱身，玛奈丽于谷间索道解绞索时中箭坠谷——六月潼关、枫华谷失陷，岚川云重伤", chars: ["lanchuanyun", "qisheng", "luwanyue", "maneili"] },
   { year: 756, month: 10, seq: null, fac: ["天策"], loc: ["宁州", "太原府"], tloc: { qisheng: "太原府", guanyue: "太原府" }, title: "十月，岚川云护送晁衡奔彭原（宁州）皇帝行在，得嘉赏、册飞骑尉；后闻太原备战，转赴太原，见齐晟，始与苍云接触——次年正二月叛军大举攻城，齐晟惨烈战亡（详757年二月条）（按：作者编年作「757年初奔灵武」，然肃宗是年九月已离灵武南下，十月驻彭原，次年二月方幸凤翔；且太原之围起于757年正月，岚川云须先期抵太原，故从 Notion 系于756年十月、行在作彭原）", chars: ["lanchuanyun", "qisheng", "guanyue"] },
@@ -2225,6 +2225,7 @@ export const EVENTS = [
   { year: 766, month: null, seq: null, fac: ["唐军"], loc: ["蜀中"], title: "杜鸿渐入蜀，姑息崔旰，分置东川；次年崔旰为西川节度使。讨旰诸将各得安置，程铎被闲置——守了一辈子的规矩，最后是规矩不要他（待定）", chars: ["chengduo"] },
   { year: 768, month: null, seq: null, fac: ["唐军", "唐门"], loc: ["蜀中"], title: "崔旰入朝，赐名崔宁，留弟崔宽守成都；杨子琳乘虚袭入，崔宁妾任氏出家财募兵，崔宽借此击退。杨子琳是程铎当年并肩讨旰的人，崔宁是他不肯认的人，而朝廷认的已是崔宁——他按规矩替崔宁守城，与唐遐同在一面城墙上。规矩没变，变的是规矩指着的人（待定）。唐遐在这时把754年「十五天」的事告诉唐青阳；知道了也不改什么：肩上的伤还在，姓还是唐", chars: ["chengduo", "tangxia", "tangqingyang"] },
   /* —— 2026-11-06 五毒线：736—746（与 Notion 同步）。成都一夜 745.6、大决战 745.7、收尾 746 依作者定稿；村寨与蝴蝶泉为新增地点，成都诸事系「蜀中」 —— */
+  { year: 716, month: null, seq: null, fac: ["五毒"], loc: [], title: "曼冉出生", chars: ["manran"] },
   { year: 736, month: null, seq: null, fac: ["五毒"], loc: ["西南山区村落"], title: "曼冉出逃，途中加入五毒；来到这座西南山区村寨落脚，露出本事（据共创文本一：采蛛丝至溪山渡，遇村寨易主与毒蛛之祸，助卓沃平祸）", chars: ["manran", "zhuowo"] },
   { year: 737, month: null, seq: null, fac: ["五毒"], loc: ["西南山区村落"], title: "曼冉被沃家家长芒沃（女执政官）收为义女——名分而已：曼冉保留本姓 Rangs，不入沃家，不进继承顺位", chars: ["manran", "mangwo"] },
   { year: 738, month: null, seq: null, fac: ["五毒"], loc: ["西南山区村落"], title: "曼冉成为祭司", chars: ["manran"] },

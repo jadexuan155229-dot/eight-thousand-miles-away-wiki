@@ -1111,7 +1111,7 @@ export const charactersEn = {
   shenhanying: {
     name: 'Shen Hanying',
     zi: 'Canrong',
-    birthplace: 'Chang’an county, Yongzhou (Jingzhao Prefecture), Jingji Circuit',
+    birthplace: 'Wanhua Valley (raised in the school)',
     gloss: 'Book of Songs, “Odes of Zheng”, “Lambskin Coat”: “The lambskin coat is glossy, its three trimmings (ying 英) shine (can 粲). That man there is the flower of the realm.” The Mao preface: “‘Lambskin Coat’ criticises the court: it speaks of the gentlemen of old to admonish the court of its day.” So can 粲 is matched with ying 英. The poem praises a gentleman, and reproaches a court that has no loyal ministers.',
     profile: {
       '官职身份': 'Eldest senior brother among this story’s Wanhua characters. In the tenth month of 747 he went with his master to the Tiance Command as Attending Physician, and went back to the school in 749; when war came he brought his juniors to help at the front again.',
@@ -1168,7 +1168,7 @@ export const charactersEn = {
   jiangli: {
     name: 'Jiang Li',
     zi: 'Zhihua',
-    birthplace: 'the outskirts of Chang’an (an orphan, rescued and brought back by people of Wanhua Valley)',
+    birthplace: 'Wanhua Valley (an orphan from the outskirts of Chang’an, rescued and brought back by people of the Valley)',
     gloss: 'Li 蓠 is a fragrant herb of old. Shuowen: jiangli is the miwu herb. Sima Xiangru, “Fu on the Shanglin Park”: “covered with jiangli”. Lu Ji of the Western Jin, “Imitating ‘Green, Green the Grass by the River’”: “Lush, lush the jiangli grass, shining (yiyao 熠燿) it grows by the river.” Yiyao is brightness, like something fluttering in the wind. Zhi 芷 speaks of its fragrance, and hua 华 answers its light.',
     profile: {
       '官职身份': 'Army physician. Later she settled by the Qingzhou Flower Sea, teaching the foundations to the junior disciples of the Zhengyi rank. Chen Ruihe’s wife.',
