@@ -1525,7 +1525,7 @@ export const charactersEn = {
     },
     anecdotes: [
     ],
-  }, // 鲁雅
+  }, // 若雅
   maneili: {
     name: 'Māneli',
     birthplace: 'the Western Regions',
