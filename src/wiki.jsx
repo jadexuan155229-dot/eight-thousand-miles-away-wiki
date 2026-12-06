@@ -19,6 +19,7 @@ import Echoes from "./echoes";
 import Posts from "./posts";
 import About from "./about";
 import Fanli from "./fanli";
+import Copyright, { CopyrightFooter } from "./copyright";
 /* 全站檢索框隨主包（gzip 約 5 KB）：曾另成一塊、閒時預取，但頁面初開即按 / 而塊未到時，框未掛上、
    其間所打之字無處可落——為省 5 KB 留此邊角不值。文庫正文（115 KB）仍待首次打開時方拉 */
 import SiteSearch from "./site-search";
@@ -3349,7 +3350,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
       if (sh) parts.push(shockTitle(locale, sh));
     }
     if (tab === "posts" && route.fac) parts.push(facName(locale, route.fac));
-    const page = { chars: "人物檔案", posts: "編制", timeline: "事件年表", map: "山河輿圖", network: "行星關係圖", community: "群像網絡", echoes: "餘波", novel: "文庫", about: en ? "關於" : "凡例" }[tab];
+    const page = { chars: "人物檔案", posts: "編制", timeline: "事件年表", map: "山河輿圖", network: "行星關係圖", community: "群像網絡", echoes: "餘波", novel: "文庫", about: en ? "關於" : "凡例", copyright: "版權與引用" }[tab];
     document.title = tab === "chars" && parts.length === 0 ? SITE_TITLE[en ? "en" : "zh"] : `${[...parts, t(page)].join(" · ")} | ${site}`;
   }, [tab, openChar, route.novelPath, route.shock, route.fac, locale]); // eslint-disable-line react-hooks/exhaustive-deps -- en、t 皆由 locale 定
   const setTab = (k) => nav({ tab: k });
@@ -3376,7 +3377,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
   const goSearch = (g) => {
     setSearchOpen(false);
     const n = ++jumpSeq.current;
-    if (g.kind === "char") { nav(tab === "novel" || tab === "echoes" ? { tab: "chars", char: g.id } : { char: g.id }); return; }
+    if (g.kind === "char") { nav(tab === "novel" || tab === "echoes" || tab === "copyright" ? { tab: "chars", char: g.id } : { char: g.id }); return; }
     if (g.kind === "event") { nav({ tab: "timeline", char: null }); setJump({ kind: "event", ev: g.ev, n }); return; }
     if (g.kind === "place") { nav({ tab: "map", char: null }); setJump({ kind: "place", name: g.name, n }); return; }
     if (g.kind === "novel") { nav({ tab: "novel", char: null, novelPath: g.path }); setJump({ kind: "text", q: g.q, n }); }
@@ -3529,10 +3530,16 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
             onOpenProfile={(id) => nav({ tab: "chars", char: id })}
             focus={jump?.kind === "echo" ? jump : null} onFocused={jumpDone} />
         )}
+        {tab === "copyright" && <Copyright />}
         {tab === "about" && (en ? <About onNav={(k) => { setTab(k); window.scrollTo(0, 0); }} /> : <Fanli onNav={(k) => { setTab(k); window.scrollTo(0, 0); }} />)}
         {tab === "novel" && <NovelReader path={route.novelPath} onNav={(p, replace) => nav({ novelPath: p }, replace)}
           seek={jump?.kind === "text" ? jump : null} onSeeked={jumpDone} />}
       </main>
+      <CopyrightFooter current={tab === "copyright"} onOpen={() => {
+        nav({ tab: "copyright", char: null });
+        window.scrollTo(0, 0);
+        mainRef.current?.focus({ preventScroll: true });
+      }} />
 
       {/* 常駐（關時渲染為空）：框內所查、已拉之文庫正文留著，再開即在 */}
       <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} onGo={goSearch} />

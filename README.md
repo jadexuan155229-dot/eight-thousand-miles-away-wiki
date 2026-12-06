@@ -11,6 +11,12 @@
 
 工作文档（进度与体例、英译审稿清单、内容草稿）总目见 [docs/README.md](docs/README.md)。
 
+## 版权与引用 / Copyright & permissions
+
+项目原创贡献的权利由相应权利人保留。公开仓库与公开阅读不等于开放许可；法定例外、GitHub 平台权限和第三方素材及依赖的许可不受影响。引用、转载及授权说明见 [COPYRIGHT.md](COPYRIGHT.md)。
+
+Rights in original contributions are reserved by their respective rights holders. Public access does not grant an open licence. See [COPYRIGHT.md](COPYRIGHT.md) for citation and permissions, including applicable exceptions and third-party rights.
+
 ## 检查与构建
 
 ```bash
@@ -82,6 +88,7 @@ CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm r
 页签、打开的人物档案、文库章节都写入网址，可直接分享、刷新不丢、浏览器前进后退可用：
 
 - `#/chars` `#/timeline` `#/map` `#/network` `#/community` `#/echoes` `#/novel` —— 七个页签
+- `#/copyright` —— 版权与引用（页脚入口，中英文沿用各自路径）
 - `#/echoes/yanmen745/lifei` —— 余波：震源 / 人物（第三段可省）
 - `#/chars/minfangcheng`、`#/timeline/lvdingyi` —— 第二段为打开的人物档案（文库页签除外）
 - `#/novel/shengfeng/menqiang/m1` —— 文库章节：线 / 章（有卷则 线 / 卷 / 子章）
