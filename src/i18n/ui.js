@@ -20,6 +20,7 @@ const en = {
   語言: 'Language', 紙色: 'Theme', 玄墨: 'Ink', 素紙: 'Paper',
   關閉檔案: 'Close profile', 站內導航: 'Main navigation', 關閉: 'Close',
   關於: 'About',
+  版權與引用: 'Copyright & permissions', 自有權利均予保留: 'Original contributions: all rights reserved',
   初來者請看: 'New here? Read about the work and its world →',
   年份: 'Year', // 群像、輿圖年份滑杆之讀屏名
   英文版說明短: 'English edition in progress.', 詳情: 'Details', // 手機上收起的一句與展開鈕

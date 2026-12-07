@@ -75,6 +75,26 @@ try {
   for (let i = 1; i <= 2; i++) { await back(); await check(`後退 ${i}`); }
   await page.reload({ waitUntil: "networkidle" }); await settle(); await check("刷新");
   for (let i = 1; i <= 2; i++) { await forward(); await check(`前進 ${i}`); }
+
+  // Footer route: entry, language switch, deep link after reload, and history.
+  const checkCopyright = async (locale) => {
+    const s = await page.evaluate(() => ({
+      path: location.pathname, hash: location.hash, lang: document.documentElement.lang,
+      heading: document.querySelector("[data-copyright] h1")?.textContent || "",
+      title: document.title,
+    }));
+    const heading = locale === "en" ? "Copyright & permissions" : "版權與引用";
+    const path = locale === "en" ? `${BASE}en/` : BASE;
+    const ok = s.path === path && s.hash === "#/copyright" && s.lang === locale && s.heading === heading && s.title.includes(heading);
+    if (!ok) bad++;
+    console.log(`${ok ? "  合" : "✗ 不合"}  copyright ${locale}  ${s.path}${s.hash}  ${s.heading}`);
+  };
+  await open("#/chars");
+  await page.locator('footer a[href="#/copyright"]').click(); await settle(); await checkCopyright("zh");
+  await switchTo("English"); await checkCopyright("en");
+  await page.reload({ waitUntil: "networkidle" }); await settle(); await checkCopyright("en");
+  await back(); await check("copyright back");
+  await forward(); await checkCopyright("en");
 } finally {
   await browser.close();
   await server.close();
