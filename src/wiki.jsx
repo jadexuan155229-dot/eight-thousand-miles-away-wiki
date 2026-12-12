@@ -2584,7 +2584,8 @@ function selectedGroups(selection) {
     .filter(tags => tags.length);
 }
 
-function ArchiveFilters({ selection, setSelection, count }) {
+function ArchiveFilters({ selection, setSelection, count, q, setQ }) {
+  const t = useT();
   const locale = useLocale();
   const en = locale === "en";
   const [expanded, setExpanded] = useState(false);
@@ -2595,8 +2596,8 @@ function ArchiveFilters({ selection, setSelection, count }) {
   const action = { color: T.ink, fontFamily: gUI, fontSize: 13, background: "transparent", cursor: "pointer",
     border: "none", padding: "6px 0" };
   return (
-    <div style={{ marginBottom: 16, fontFamily: gUI, fontSize: 13, color: T.muted }}>
-      <div style={{ ...row, gap: 14 }}>
+    <>
+      <div style={{ ...row, columnGap: 12 }}>
         <button type="button" aria-expanded={expanded} aria-controls="archive-tags" style={action}
           onClick={() => setExpanded(v => !v)}>
           {en ? "Filters" : "篩選"} {expanded ? "−" : "+"}
@@ -2604,10 +2605,17 @@ function ArchiveFilters({ selection, setSelection, count }) {
         <span role="status">{en ? `${count} / ${CHARACTERS.length}` : `${count} / ${CHARACTERS.length} 人`}</span>
         {selection.length > 0 && <button type="button" style={{ ...action, textDecoration: "underline" }}
           onClick={() => setSelection([])}>{en ? "Clear filters" : "清除篩選"}</button>}
-        {expanded && <span>{en ? "Match any tag within a group, all selected groups." : "同組任一，跨組皆須符合"}</span>}
       </div>
-      {!expanded && selection.length > 0 && <div style={row}>{selection.map(chip)}</div>}
-      <div id="archive-tags" hidden={!expanded}>
+      <span className="archive-search" lang={locale}>
+        <input value={q} onChange={e => setQ(e.target.value)} aria-label={t("檢索姓名、表字、概覽、品評")}
+          placeholder={t("檢索姓名、表字、概覽、品評")}
+          style={{ background: T.panel, border: `1px solid ${T.line}`, borderRadius: 3, color: T.ink,
+            fontSize: 13, fontFamily: "HuiwenZhengKai", padding: "6px 12px 6px 34px", boxSizing: "border-box", width: "100%" }} />
+        <SearchTag fontFamily="HuiwenZhengKai" />
+      </span>
+      {!expanded && selection.length > 0 && <div style={{ ...row, flexBasis: "100%" }}>{selection.map(chip)}</div>}
+      <div id="archive-tags" hidden={!expanded} style={{ flexBasis: "100%", minWidth: 0 }}>
+        <span>{en ? "Match any tag within a group, all selected groups." : "同組任一，跨組皆須符合"}</span>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 410px), 1fr))", gap: "8px 20px", marginTop: 8 }}>
           {filterGroups.map(([zh, english, tags]) => (
             <div key={zh} role="group" aria-label={en ? english : zh}
@@ -2618,7 +2626,7 @@ function ArchiveFilters({ selection, setSelection, count }) {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -3482,7 +3490,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
     <div className="site-root" style={{ minHeight: "100vh", backgroundColor: T.bg, color: T.ink, padding: "0 0 60px" }}>
       <button type="button" className="skip-link" onClick={skipToContent}
         style={{ background: T.panel, color: T.ink, border: `1px solid ${T.accent}`, fontFamily: "HuiwenZhengKai" }}>{t("跳至正文")}</button>
-      <header style={{ position: "relative", borderBottom: `1px solid ${T.line}`, padding: "34px 28px 22px", display: "flex", alignItems: "flex-end", gap: 20, flexWrap: "wrap" }}>
+      <header className="site-masthead" style={{ position: "relative", borderBottom: `1px solid ${T.line}`, display: "flex", alignItems: "flex-end", gap: 20, flexWrap: "wrap" }}>
         <div>
           {/* 題頭：英文界面上行作英文站名與年代；「人山人海 · 檔案」英文作 Characters: Archive（作者 2026-11-22 定），冒號同中文之點著朱 */}
           <div lang={en ? "en" : undefined} style={{ fontFamily: "HuiwenZhengKai", fontSize: 11, letterSpacing: en ? "0.12em" : "0.5em", color: T.faint }}>{en ? "Eight Thousand Miles Away · 715–800 · Kaiyuan 3 to Zhenyuan 16" : "七一五 — 八〇〇 · 開元三年至貞元十六年"}</div>
@@ -3539,31 +3547,24 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
         {tab !== "about" && (!phoneHead || scopeOpen) && <>{" "}<button type="button" onClick={() => setTab("about")} style={inlineLink}>{t("初來者請看")}</button></>}
         {phoneHead && <>{scopeOpen ? " · " : " "}<button type="button" aria-expanded={scopeOpen} onClick={() => setScopeOpen((o) => !o)} style={inlineLink}>{scopeOpen ? t("收起") : t("詳情")}</button></>}
       </p>}
-      <main ref={mainRef} tabIndex={-1} style={{ maxWidth: 1080, margin: "0 auto", padding: "28px 24px 0" }}>
+      <main ref={mainRef} tabIndex={-1} style={{ maxWidth: 1080, margin: "0 auto", padding: "20px 24px 0" }}>
         {(tab === "chars" || tab === "posts") && (
-          /* 人物檔案的兩個子視圖：檔案一覽／編制（任職圖） */
-          <div role="group" aria-label={t("人物檔案")} style={{ display: "flex", gap: 6, marginBottom: 18 }}>
-            {[["chars", "檔案一覽"], ["posts", "編制"]].map(([k, label]) => (
-              <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}
-                style={{ fontFamily: "JingHuaLaoSong", fontSize: 13.5, padding: "4px 14px", background: tab === k ? T.panelHi : "none", border: `1px solid ${tab === k ? T.accent + "99" : T.line}`, borderRadius: 3, color: tab === k ? T.ink : T.muted, cursor: "pointer" }}>
-                {t(label)}
-              </button>
-            ))}
+          <div className="archive-toolbar" style={{ fontFamily: gUI, fontSize: 13, color: T.muted }}>
+            <div role="group" aria-label={t("人物檔案")} style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              {[["chars", "檔案一覽"], ["posts", "編制"]].map(([k, label]) => (
+                <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}
+                  style={{ fontFamily: "JingHuaLaoSong", fontSize: 13.5, padding: "4px 14px", background: tab === k ? T.panelHi : "none", border: `1px solid ${tab === k ? T.accent + "99" : T.line}`, borderRadius: 3, color: tab === k ? T.ink : T.muted, cursor: "pointer" }}>
+                  {t(label)}
+                </button>
+              ))}
+            </div>
+            {tab === "chars" && <ArchiveFilters selection={archiveSelection} setSelection={setArchiveSelection}
+              count={shown.length} q={q} setQ={setQ} />}
           </div>
         )}
         {tab === "posts" && <Posts onOpenChar={setOpenChar} fac={route.fac} onFac={(f) => nav({ fac: f })} />}
         {tab === "chars" && (
           <>
-            <ArchiveFilters selection={archiveSelection} setSelection={setArchiveSelection} count={shown.length} />
-            <div style={{ marginBottom: 20 }}>
-              <span style={{ position: "relative", display: "inline-block" }}>
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("檢索姓名、表字、概覽、品評")}
-                  style={{ background: T.panel, border: `1px solid ${T.line}`, borderRadius: "3px", color: T.ink, fontSize: 13, fontFamily: "HuiwenZhengKai", padding: "6px 12px 6px 34px", outline: "none",
-                    /* 英文占位語長，框放寬；窄屏以視口為限（main 左右各 24），不然撐出橫向捲動，連帶卷首、檔案彈窗一併右偏 */
-                    ...(en ? { boxSizing: "border-box", minWidth: "min(408px, calc(100vw - 48px))" } : { minWidth: 220 }) }} />
-                <SearchTag fontFamily="HuiwenZhengKai" />
-              </span>
-            </div>
             <div className="char-grid" data-skip-target tabIndex={-1} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", columnGap: 14 }}>
               {shown.map((c) => (
                 <CharCard key={c.id} c={c} onOpen={setOpenChar} />
