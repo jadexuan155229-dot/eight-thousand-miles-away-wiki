@@ -20,7 +20,7 @@ export const EN_PATH = `${BASE}en/`;
 /* 站名（網頁標題之底）：站內各頁由 wiki.jsx 加上頁名、人名，見其「網頁標題隨頁」一節 */
 export const TITLE = {
   zh: '八千里路 · Eight Thousand Miles Away | 人山人海 · 檔案',
-  en: 'Eight Thousand Miles Away | Characters: Archive',
+  en: 'Eight Thousand Miles Away | Lives and Times',
 };
 
 export function readLanguage() {

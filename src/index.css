@@ -1717,3 +1717,69 @@ html[data-skin="paper"] .texture-test-sm .items-baseline {
   .archive-toolbar { gap: 8px 12px; }
   .archive-search { flex-basis: 100%; }
 }
+
+/* English edition: a title and utility row above the collection navigation. */
+.site-masthead.masthead-en {
+  padding: 20px max(24px, (100% - 1080px) / 2) 0;
+  gap: 12px 20px !important;
+  align-items: center !important;
+}
+.masthead-en > div:first-child { min-height: 0; }
+.masthead-en h1 { line-height: 1.15; }
+.masthead-en .archive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: auto;
+  gap: 6px;
+}
+.masthead-en .archive-actions .site-search-btn { position: static; }
+.archive-actions .header-menu,
+.archive-actions > button { margin-left: 0 !important; }
+.masthead-en > nav.nav-en {
+  flex-basis: 100%;
+  min-width: 0;
+  justify-content: space-between;
+}
+.masthead-en .nav-tabs > button {
+  padding: 10px 6px !important;
+  white-space: nowrap;
+}
+.masthead-en + .translation-scope { margin-top: 12px; font-size: 12.5px; }
+.masthead-en + .translation-scope button { white-space: nowrap; }
+.archive-grid-en {
+  row-gap: 16px;
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)) !important;
+}
+.char-card.profile-en .entry-body {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.char-card.profile-en .profile-hanzi { opacity: .78; font-size: .68em; }
+.char-card.profile-en .profile-courtesy { font-style: italic; font-size: 13px !important; }
+.char-card.profile-en .profile-label { flex-basis: 50px; font-size: 12px !important; }
+.char-card.profile-en .profile-label + div { line-height: 1.55 !important; }
+.char-card.profile-en .profile-epithet em { font-size: 13px; }
+@media (max-width: 1010px) {
+  .masthead-en .archive-actions { margin-left: 0; }
+  .masthead-en .archive-actions .ss-btn-ph,
+  .masthead-en .archive-actions .ss-btn-key { display: none; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .masthead-en > nav.nav-en .nav-tabs {
+    display: flex;
+    max-width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 599px) {
+  .site-masthead.masthead-en { padding: 18px 16px 0; gap: 8px !important; }
+  .masthead-en .archive-actions { gap: 4px; }
+  .masthead-en .archive-actions button { font-size: 12px !important; }
+  .masthead-en .archive-actions > button,
+  .masthead-en .archive-actions .header-menu-trigger { padding-inline: 6px !important; }
+  .masthead-en .nav-tabs { margin-left: -16px; padding-left: 16px; }
+}

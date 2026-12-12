@@ -36,7 +36,7 @@ try {
       h1: document.querySelector("h1")?.textContent || "",
     }));
     const urlLang = s.path.startsWith(`${BASE}en/`) ? "en" : "zh";
-    const uiLang = /Characters/.test(s.h1) ? "en" : "zh";
+    const uiLang = /^Lives and Times$/.test(s.h1.trim()) ? "en" : /人山人海/.test(s.h1) ? "zh" : "unknown";
     const ok = urlLang === uiLang && s.lang === uiLang;
     if (!ok) bad++;
     console.log(`${ok ? "  合" : "✗ 不合"}  ${tag.padEnd(22)} ${s.path.slice(BASE.length - 1)}${s.hash}  網址 ${urlLang} · html ${s.lang} · 界面 ${uiLang}`);
