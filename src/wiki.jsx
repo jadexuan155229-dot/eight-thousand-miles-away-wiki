@@ -247,6 +247,13 @@ function NameLine({ c, locale }) {
 function CourtesyText({ c }) {
   return <CourtesyLine c={c} />;
 }
+/* Preserve the complete translation in the profile and search index. */
+function briefOrigin(place) {
+  return place
+    .replace(/ \([^()]*\b(?:Commandery|Prefecture|Capital)\)(?=,|$)/g, "")
+    .replace(/^The Shan Stream at the northern foot of Mount Tiantai, Kuaiji Commandery, /i, "Shan Stream, ");
+}
+
 function CharCard({ c, onOpen }) {
   const locale = useLocale();
   const t = useT();
@@ -277,7 +284,7 @@ function CharCard({ c, onOpen }) {
           <CourtesyText c={c} />
         </div>
       )}
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div className={en ? "entry-body" : undefined} style={{ flex: 1, minWidth: 0 }}>
         {/* 試驗卡的欄距放寬到 14，並於字號後另加 6px 右外距（合即 20），
             使印章距姓名約 14 + 字號寬 + 20 ≈ 77px——與原版「姓名 + 繫年N事 + 印」
             所形成的間距（約 75px）相當。原版諸卡欄距 10 不變 */}
@@ -300,10 +307,10 @@ function CharCard({ c, onOpen }) {
             {[["生卒", en ? (c.birth == null && c.death == null ? lifespanFor(locale, c) : <>
               <span className="profile-lifespan-years">{lifespanYearsEn(c)}</span>
               <span className="profile-lifespan-era">{lifespanEraEn(c)}</span>
-            </>) : lifespan(c)], ["出身", c.birthplace ? <Tx key="bp" v={charField(locale, c, "birthplace")} /> : ""], ["事件", evCount > 0 ? eventCountText(locale, evCount) : ""]].map(([k, v]) => (
+            </>) : lifespan(c)], ["出身", tr?.birthplace ? <span title={tr.birthplace}>{briefOrigin(tr.birthplace)}</span> : c.birthplace ? <Tx key="bp" v={charField(locale, c, "birthplace")} /> : ""], ["事件", evCount > 0 ? (en ? String(evCount) : eventCountText(locale, evCount)) : ""]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", gap: 10, padding: "1px 0" }}>
-                <div className="profile-label" style={{ minWidth: 34, fontFamily: "HuiwenZhengKai", fontSize: 11, letterSpacing: "0.12em", color: T.faint, paddingTop: 1 }}>{t(k)}</div>
-                <div style={{ flex: 1, minWidth: 0, fontFamily: "HuiwenZhengKai", fontSize: 12.5, color: v ? T.muted : T.faint, lineHeight: 1.5 }}>{v || ""}</div>
+                <div className="profile-label" style={{ minWidth: 34, fontFamily: "HuiwenZhengKai", fontSize: 11, letterSpacing: "0.12em", color: T.faint, paddingTop: 1 }}>{en && k === "生卒" ? "Life" : en && k === "出身" ? "Origin" : t(k)}</div>
+                <div style={{ flex: 1, minWidth: 0, fontFamily: "HuiwenZhengKai", fontSize: en ? 13.5 : 12.5, color: v ? T.muted : T.faint, lineHeight: 1.5 }}>{v || ""}</div>
               </div>
             ))}
           </div>
@@ -314,7 +321,7 @@ function CharCard({ c, onOpen }) {
           </div>
         )}
         {/* 門派籤：試驗卡於標目三行之下另起一行，留白略寬於行距即可分出層次（14 → 9，壓緊） */}
-        <FacTags belong={c.belong} style={{ marginTop: tt ? 9 : 10 }} />
+        <FacTags belong={c.belong} style={en ? { marginTop: "auto", paddingTop: 12 } : { marginTop: tt ? 9 : 10 }} />
       </div>
     </div>
   );
@@ -3362,8 +3369,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
   const setLocale = useSetLocale();
   const en = locale === "en";
   const [skin, setSkin] = useSkin();
-  const phoneHead = useNarrow(600); /* 英文版說明在手機上收起（見頁頭下） */
-  const [scopeOpen, setScopeOpen] = useState(false);
+  const phoneHead = useNarrow(600);
   const inlineLink = { font: "inherit", color: T.accent, background: "none", border: "none", padding: 0, cursor: "pointer", textDecoration: "underline", textDecorationColor: `${T.accent}66`, textUnderlineOffset: 3 };
   const t = useT();
   /* 路由：哈希為唯一事實源（見 router.js 體例）。寫入即改哈希，
@@ -3486,43 +3492,8 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
     const m = mainRef.current; if (!m) return;
     (m.querySelector("[data-skip-target]") || m).focus();
   };
-  return (
-    <div className="site-root" style={{ minHeight: "100vh", backgroundColor: T.bg, color: T.ink, padding: "0 0 60px" }}>
-      <button type="button" className="skip-link" onClick={skipToContent}
-        style={{ background: T.panel, color: T.ink, border: `1px solid ${T.accent}`, fontFamily: "HuiwenZhengKai" }}>{t("跳至正文")}</button>
-      <header className="site-masthead" style={{ position: "relative", borderBottom: `1px solid ${T.line}`, display: "flex", alignItems: "flex-end", gap: 20, flexWrap: "wrap" }}>
-        <div>
-          {/* 題頭：英文界面上行作英文站名與年代；「人山人海 · 檔案」英文作 Characters: Archive（作者 2026-11-22 定），冒號同中文之點著朱 */}
-          <div lang={en ? "en" : undefined} style={{ fontFamily: "HuiwenZhengKai", fontSize: 11, letterSpacing: en ? "0.12em" : "0.5em", color: T.faint }}>{en ? "Eight Thousand Miles Away · 715–800 · Kaiyuan 3 to Zhenyuan 16" : "七一五 — 八〇〇 · 開元三年至貞元十六年"}</div>
-          <h1 lang={en ? "en" : undefined} style={{ fontFamily: "HuiwenZhengKai", fontSize: en ? 32 : 34, fontWeight: 700, margin: "6px 0 0", letterSpacing: en ? "0.01em" : "0.08em" }}>
-            {en ? <>Characters<span style={{ color: T.accent }}>:</span> Archive</> : <>人山人海 <span style={{ color: T.accent }}>·</span> 檔案</>}
-          </h1>
-        </div>
-        {/* 全站檢索：居頁頭右上角（絕對定位，不入導航之 flex）——導航諸行本已排滿：中文手機、1024 寬、
-            英文手機與 1280 寬處再添一鈕即各多折一行；右上角各寬皆空。
-            寬屏（≥900）作一枚「假檢索框」：底色、邊框、左端「查」字小方標、占位語皆同各頁檢索框，右端注 / 鍵——
-            一眼即知是檢索、且分量與頁頭諸鈕相稱；中屏只出「查 檢索」；窄屏只出小方標。點之、/ 與 Ctrl／Cmd K 皆打開檢索框。
-            DOM 置導航之前：Tab 順序隨視覺，先右上、後導航 */}
-        <button type="button" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"
-          aria-label={t("全站檢索")} title={t("全站檢索（/）")} className="site-search-btn"
-          style={{ background: T.panel, color: T.muted, border: `1px solid ${T.line}`, "--hm-focus": T.accent }}>
-          <span aria-hidden="true" className="ss-tag" style={{ background: T.accent, color: T.onAccent, fontFamily: "HuiwenZhengKai" }}>查</span>
-          <span aria-hidden="true" className="ss-btn-label" style={{ fontFamily: en ? '"Literata EN", "Songti SC", serif' : "JingHuaLaoSong", letterSpacing: en ? "0.02em" : "0.2em" }}>{t("檢索")}</span>
-          <span aria-hidden="true" className="ss-btn-ph" style={{ fontFamily: en ? '"Literata EN", "Songti SC", serif' : "HuiwenZhengKai" }}>{t("檢索人物、事件、地點……")}</span>
-          <kbd aria-hidden="true" className="ss-btn-key" style={{ color: T.muted, border: `1px solid ${T.line}`, background: T.bg }}>/</kbd>
-        </button>
-        <nav className={locale === "en" ? "nav-en" : undefined} aria-label={t("站內導航")} lang={locale} style={{ display: "flex", flexWrap: "wrap", gap: 4, marginLeft: "auto" }}>
-          {/* 末一籤按語言而異、同指 #/about：英文作 About（交代唐代背景與剑三來源），中文作「凡例」（說明站上體例，fanli.jsx） */}
-          {/* 頁籤另包一層 .nav-tabs：桌面與中文 display: contents，排版一如其舊；
-              手機英文（< 600px）作一行橫滑，右緣漸隱，「卷首／語言／紙色」另起一行（見 index.css） */}
-          <div className="nav-tabs" ref={navTabsRef}>
-          {[["chars", "人物檔案"], ["timeline", "事件年表"], ["map", "山河輿圖"], ["network", "行星關係圖"], ["community", "群像網絡"], ["echoes", "餘波"], ["novel", "文庫"], ["about", en ? "關於" : "凡例"]].map(([k, label]) => (
-            <button key={k} onClick={() => setTab(k)} aria-current={tab === k || (k === "chars" && tab === "posts") ? "page" : undefined}
-              style={{ fontFamily: "JingHuaLaoSong", fontSize: 15, padding: "8px 18px", background: "none", border: "none", borderBottom: tab === k || (k === "chars" && tab === "posts") ? `2px solid ${T.accent}` : "2px solid transparent", color: tab === k || (k === "chars" && tab === "posts") ? T.ink : T.muted, cursor: "pointer" }}>
-              {t(label)}
-            </button>
-          ))}
-          </div>
+  const headerActions = (
+    <>
           {/* 回卷首：重開入站定場（landing.jsx），印形以應「入卷」朱印——玄墨下反白作實底朱印，紙上紅框紅字（見 theme.js sealBtnInk） */}
           {onOpenLanding && (
             <button onClick={onOpenLanding} title={t("回到卷首")}
@@ -3537,15 +3508,51 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
           <HeaderMenu id="skin" label={t("紙色")} locale={locale}
             value={skin} onChange={setSkin}
             options={[["night", "玄墨"], ["paper", "素紙"]].map(([value, label]) => ({ value, label: t(label), swatch: SKINS[value].bg }))} />
+    </>
+  );
+  const searchControl = (
+        <button type="button" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"
+          aria-label={t("全站檢索")} title={t("全站檢索（/）")} className="site-search-btn"
+          style={{ background: T.panel, color: T.muted, border: `1px solid ${T.line}`, "--hm-focus": T.accent }}>
+          <span aria-hidden="true" className="ss-tag" style={{ background: T.accent, color: T.onAccent, fontFamily: "HuiwenZhengKai" }}>查</span>
+          <span aria-hidden="true" className="ss-btn-label" style={{ fontFamily: en ? '"Literata EN", "Songti SC", serif' : "JingHuaLaoSong", letterSpacing: en ? "0.02em" : "0.2em" }}>{t("檢索")}</span>
+          <span aria-hidden="true" className="ss-btn-ph" style={{ fontFamily: en ? '"Literata EN", "Songti SC", serif' : "HuiwenZhengKai" }}>{t("檢索人物、事件、地點……")}</span>
+          <kbd aria-hidden="true" className="ss-btn-key" style={{ color: T.muted, border: `1px solid ${T.line}`, background: T.bg }}>/</kbd>
+        </button>
+  );
+  return (
+    <div className="site-root" style={{ minHeight: "100vh", backgroundColor: T.bg, color: T.ink, padding: "0 0 60px" }}>
+      <button type="button" className="skip-link" onClick={skipToContent}
+        style={{ background: T.panel, color: T.ink, border: `1px solid ${T.accent}`, fontFamily: "HuiwenZhengKai" }}>{t("跳至正文")}</button>
+      <header className={en ? "site-masthead masthead-en" : "site-masthead"} style={{ position: "relative", borderBottom: `1px solid ${T.line}`, display: "flex", alignItems: "flex-end", gap: 20, flexWrap: "wrap" }}>
+        <div>
+          <div lang={en ? "en" : undefined} style={{ fontFamily: "HuiwenZhengKai", fontSize: 11, letterSpacing: en ? "0.12em" : "0.5em", color: T.faint }}>{en ? "The Archive of Eight Thousand Miles Away · 715–800" : "七一五 — 八〇〇 · 開元三年至貞元十六年"}</div>
+          <h1 lang={en ? "en" : undefined} style={{ fontFamily: "HuiwenZhengKai", fontSize: en ? 32 : 34, fontWeight: 700, margin: "6px 0 0", letterSpacing: en ? "0.01em" : "0.08em" }}>
+            {en ? <>Lives <span style={{ color: T.accent }}>and</span> Times</> : <>人山人海 <span style={{ color: T.accent }}>·</span> 檔案</>}
+          </h1>
+        </div>
+        {en ? <div className="archive-actions nav-en">{searchControl}{headerActions}</div> : searchControl}
+        <nav className={locale === "en" ? "nav-en" : undefined} aria-label={t("站內導航")} lang={locale} style={{ display: "flex", flexWrap: "wrap", gap: 4, marginLeft: "auto" }}>
+          {/* 末一籤按語言而異、同指 #/about：英文作 About（交代唐代背景與剑三來源），中文作「凡例」（說明站上體例，fanli.jsx） */}
+          {/* 頁籤另包一層 .nav-tabs：桌面與中文 display: contents，排版一如其舊；
+              手機英文（< 600px）作一行橫滑，右緣漸隱，「卷首／語言／紙色」另起一行（見 index.css） */}
+          <div className="nav-tabs" ref={navTabsRef}>
+          {[["chars", "人物檔案"], ["timeline", "事件年表"], ["map", "山河輿圖"], ["network", "行星關係圖"], ["community", "群像網絡"], ["echoes", "餘波"], ["novel", "文庫"], ["about", en ? "關於" : "凡例"]].map(([k, label]) => (
+            <button key={k} onClick={() => setTab(k)} aria-current={tab === k || (k === "chars" && tab === "posts") ? "page" : undefined}
+              style={{ fontFamily: "JingHuaLaoSong", fontSize: 15, padding: "8px 18px", background: "none", border: "none", borderBottom: tab === k || (k === "chars" && tab === "posts") ? `2px solid ${T.accent}` : "2px solid transparent", color: tab === k || (k === "chars" && tab === "posts") ? T.ink : T.muted, cursor: "pointer" }}>
+              {t(label)}
+            </button>
+          ))}
+          </div>
+          {!en && headerActions}
         </nav>
       </header>
 
-      {/* 英文版進度說明：數目由覆蓋層實算（i18n/content.js coverage），译一人、译一事，此處自動更新 */}
-      {/* 手機上英文導航已折三行，說明再佔四五行，正文要到半屏以下才開始：窄屏（< 600）只出一句，點「Details」展開全文 */}
       {en && <p className="translation-scope" lang="en" style={{ color: T.muted }}>
-        {phoneHead && !scopeOpen ? t("英文版說明短") : t("英文版說明", coverageNow())}
-        {tab !== "about" && (!phoneHead || scopeOpen) && <>{" "}<button type="button" onClick={() => setTab("about")} style={inlineLink}>{t("初來者請看")}</button></>}
-        {phoneHead && <>{scopeOpen ? " · " : " "}<button type="button" aria-expanded={scopeOpen} onClick={() => setScopeOpen((o) => !o)} style={inlineLink}>{scopeOpen ? t("收起") : t("詳情")}</button></>}
+        {tab === "about" ? t("英文版說明", coverageNow()) : <>
+          <em>{t("英文版說明短")}</em>{" · "}
+          <button type="button" onClick={() => setTab("about")} style={inlineLink}>About the translation ↗</button>
+        </>}
       </p>}
       <main ref={mainRef} tabIndex={-1} style={{ maxWidth: 1080, margin: "0 auto", padding: "20px 24px 0" }}>
         {(tab === "chars" || tab === "posts") && (
@@ -3565,7 +3572,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
         {tab === "posts" && <Posts onOpenChar={setOpenChar} fac={route.fac} onFac={(f) => nav({ fac: f })} />}
         {tab === "chars" && (
           <>
-            <div className="char-grid" data-skip-target tabIndex={-1} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", columnGap: 14 }}>
+            <div className={en ? "char-grid archive-grid-en" : "char-grid"} data-skip-target tabIndex={-1} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", columnGap: 14 }}>
               {shown.map((c) => (
                 <CharCard key={c.id} c={c} onOpen={setOpenChar} />
               ))}
