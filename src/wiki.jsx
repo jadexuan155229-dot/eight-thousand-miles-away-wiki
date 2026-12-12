@@ -2563,9 +2563,68 @@ function Community({ onOpenChar }) {
   );
 }
 
-function Chip({ active, onClick, label, fontFamily = gUI }) {
+/* Only group existing belong tags. Composite tags stay intact. */
+const archiveTags = [...new Set(CHARACTERS.flatMap(c => c.belong))];
+const archiveGroups = [
+  ["門派", "Schools", ["苍云", "蓬莱", "天策", "霸刀", "长歌", "万花", "药宗", "明教", "红衣教", "唐门", "五毒", "七秀", "丐帮", "少林", "藏剑", "凌雪阁", "衍天宗", "纯阳", "万灵"]],
+  ["地域", "Region", ["西域", "波斯", "苗疆", "南诏"]],
+  ["族屬", "Ethnicity", ["羌", "鲜卑", "柔然", "靺鞨"]],
+  ["軍伍", "Military", ["唐军"]],
+  ["身份", "Status", ["平民"]],
+  ["家族", "Family", ["段氏"]],
+  ["複合標籤", "Combined", ["奚人/狼牙"]],
+];
+const knownArchiveTags = new Set(archiveGroups.flatMap(([, , tags]) => tags));
+const filterGroups = [...archiveGroups, ["其他", "Other", archiveTags.filter(tag => !knownArchiveTags.has(tag))]]
+  .map(([zh, en, tags]) => [zh, en, tags.filter(tag => archiveTags.includes(tag))])
+  .filter(([, , tags]) => tags.length);
+
+function selectedGroups(selection) {
+  return filterGroups.map(([, , tags]) => tags.filter(tag => selection.includes(tag)))
+    .filter(tags => tags.length);
+}
+
+function ArchiveFilters({ selection, setSelection, count }) {
+  const locale = useLocale();
+  const en = locale === "en";
+  const [expanded, setExpanded] = useState(() => !window.matchMedia?.("(max-width: 680px)").matches);
+  const toggle = tag => setSelection(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
+  const chip = tag => <Chip key={tag} active={selection.includes(tag)} onClick={() => toggle(tag)}
+    label={facName(locale, tag)} filterChip />;
+  const row = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 };
+  const action = { color: T.ink, fontFamily: gUI, fontSize: 13, background: "transparent", cursor: "pointer",
+    border: "none", padding: "6px 0" };
   return (
-    <button onClick={onClick} style={{ fontSize: 12.5, fontFamily, color: active ? T.onAccent : T.muted, background: active ? T.accent : "transparent", border: `1px solid ${active ? T.accent : T.line}`, padding: "3px 12px", borderRadius: "3px", cursor: "pointer" }}>
+    <div style={{ marginBottom: 16, fontFamily: gUI, fontSize: 13, color: T.muted }}>
+      <div style={{ ...row, gap: 14 }}>
+        <button type="button" aria-expanded={expanded} aria-controls="archive-tags" style={action}
+          onClick={() => setExpanded(v => !v)}>
+          {en ? "Filters" : "篩選"} {expanded ? "−" : "+"}
+        </button>
+        <span role="status">{en ? `${count} / ${CHARACTERS.length}` : `${count} / ${CHARACTERS.length} 人`}</span>
+        {selection.length > 0 && <button type="button" style={{ ...action, textDecoration: "underline" }}
+          onClick={() => setSelection([])}>{en ? "Clear filters" : "清除篩選"}</button>}
+        {expanded && <span>{en ? "Match any tag within a group, all selected groups." : "同組任一，跨組皆須符合"}</span>}
+      </div>
+      {!expanded && selection.length > 0 && <div style={row}>{selection.map(chip)}</div>}
+      <div id="archive-tags" hidden={!expanded}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 410px), 1fr))", gap: "8px 20px", marginTop: 8 }}>
+          {filterGroups.map(([zh, english, tags]) => (
+            <div key={zh} role="group" aria-label={en ? english : zh}
+              style={{ display: "grid", gridTemplateColumns: en ? "76px 1fr" : "56px 1fr", gap: 6, gridColumn: zh === "門派" ? "1 / -1" : "auto" }}>
+              <span style={{ lineHeight: "30px" }}>{en ? english : zh}</span>
+              <div style={row}>{tags.map(chip)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Chip({ active, onClick, label, fontFamily = gUI, filterChip = false }) {
+  return (
+    <button aria-pressed={filterChip ? active : undefined} onClick={onClick} style={{ ...(filterChip ? { minHeight: 30, maxWidth: "100%", overflowWrap: "anywhere" } : {}), fontSize: 12.5, fontFamily, color: active ? T.onAccent : T.muted, background: active ? T.accent : "transparent", border: `1px solid ${active ? T.accent : T.line}`, padding: "3px 12px", borderRadius: "3px", cursor: "pointer" }}>
       {label}
     </button>
   );
@@ -3386,10 +3445,10 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
     mainRef.current?.focus({ preventScroll: true });
   };
   const jumpDone = useCallback(() => setJump(null), []);
-  const [faction, setFaction] = useState("全部");
+  const [archiveSelection, setArchiveSelection] = useState([]);
   const [q, setQ] = useState("");
 
-  const factions = ["全部", ...new Set(CHARACTERS.flatMap((c) => c.belong))];
+  const activeGroups = selectedGroups(archiveSelection);
   /* 英文界面：另查英文名、表字、稱號、出身（不分大小寫）；中文照查 */
   const qt = q.trim();
   const enM = enMatcher(qt); /* 不分大小寫、不計變音符（Rādīn 打作 Radin 亦中），見 content.js */
@@ -3398,7 +3457,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
   const shown = CHARACTERS.filter(
     (c) => {
       const tr = charEn(locale, c.id);
-      return (faction === "全部" || c.belong.includes(faction)) &&
+      return activeGroups.every(tags => tags.some(tag => c.belong.includes(tag))) &&
       (qt === "" ||
         has(c.name) ||
         has(namesText(c)) ||
@@ -3495,11 +3554,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
         {tab === "posts" && <Posts onOpenChar={setOpenChar} fac={route.fac} onFac={(f) => nav({ fac: f })} />}
         {tab === "chars" && (
           <>
-            <div className="flex flex-wrap items-center" style={{ gap: 8, marginBottom: 20 }}>
-              {factions.map((f) => (
-                <Chip key={f} active={faction === f} onClick={() => setFaction(f)} label={f === "全部" ? t(f) : facName(locale, f)} fontFamily="JingHuaLaoSong" />
-              ))}
-            </div>
+            <ArchiveFilters selection={archiveSelection} setSelection={setArchiveSelection} count={shown.length} />
             <div style={{ marginBottom: 20 }}>
               <span style={{ position: "relative", display: "inline-block" }}>
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("檢索姓名、表字、概覽、品評")}
