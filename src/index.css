@@ -1689,3 +1689,31 @@ html[data-skin="paper"] .texture-test-sm .items-baseline {
 @media (prefers-reduced-motion: reduce) {
   .ev-flash { animation: none; background-color: var(--flash); }
 }
+
+/* Keep the narrow title below the search icon. */
+.site-masthead { padding: 34px 28px 16px; }
+@media (min-width: 900px) {
+  .site-masthead { padding-top: 22px; }
+  .site-masthead > div:first-child { min-height: 64px; }
+  .site-masthead .site-search-btn { top: 7px; }
+}
+
+.archive-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+}
+.archive-search {
+  position: relative;
+  margin-left: auto;
+  width: 268px;
+  max-width: 100%;
+  min-width: 0;
+}
+.archive-search:lang(en) { width: min(408px, 100%); }
+@media (max-width: 680px) {
+  .archive-toolbar { gap: 8px 12px; }
+  .archive-search { flex-basis: 100%; }
+}
