@@ -307,7 +307,7 @@ function CharCard({ c, onOpen }) {
             {[["生卒", en ? (c.birth == null && c.death == null ? lifespanFor(locale, c) : <>
               <span className="profile-lifespan-years">{lifespanYearsEn(c)}</span>
               <span className="profile-lifespan-era">{lifespanEraEn(c)}</span>
-            </>) : lifespan(c)], ["出身", tr?.birthplace ? <span title={tr.birthplace}>{briefOrigin(tr.birthplace)}</span> : c.birthplace ? <Tx key="bp" v={charField(locale, c, "birthplace")} /> : ""], ["事件", evCount > 0 ? (en ? String(evCount) : eventCountText(locale, evCount)) : ""]].map(([k, v]) => (
+            </>) : lifespan(c)], ["出身", tr?.birthplace ? <span key="origin" title={tr.birthplace}>{briefOrigin(tr.birthplace)}</span> : c.birthplace ? <Tx key="bp" v={charField(locale, c, "birthplace")} /> : ""], ["事件", evCount > 0 ? (en ? String(evCount) : eventCountText(locale, evCount)) : ""]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", gap: 10, padding: "1px 0" }}>
                 <div className="profile-label" style={{ minWidth: 34, fontFamily: "HuiwenZhengKai", fontSize: 11, letterSpacing: "0.12em", color: T.faint, paddingTop: 1 }}>{en && k === "生卒" ? "Life" : en && k === "出身" ? "Origin" : t(k)}</div>
                 <div style={{ flex: 1, minWidth: 0, fontFamily: "HuiwenZhengKai", fontSize: en ? 13.5 : 12.5, color: v ? T.muted : T.faint, lineHeight: 1.5 }}>{v || ""}</div>
@@ -3551,7 +3551,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
       {en && <p className="translation-scope" lang="en" style={{ color: T.muted }}>
         {tab === "about" ? t("英文版說明", coverageNow()) : <>
           <em>{t("英文版說明短")}</em>{" · "}
-          <button type="button" onClick={() => setTab("about")} style={inlineLink}>About the translation ↗</button>
+          <button type="button" onClick={() => setTab("about")} style={inlineLink}>About the translation →</button>
         </>}
       </p>}
       <main ref={mainRef} tabIndex={-1} style={{ maxWidth: 1080, margin: "0 auto", padding: "20px 24px 0" }}>
