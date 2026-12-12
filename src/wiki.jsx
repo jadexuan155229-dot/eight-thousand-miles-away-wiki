@@ -2587,7 +2587,7 @@ function selectedGroups(selection) {
 function ArchiveFilters({ selection, setSelection, count }) {
   const locale = useLocale();
   const en = locale === "en";
-  const [expanded, setExpanded] = useState(() => !window.matchMedia?.("(max-width: 680px)").matches);
+  const [expanded, setExpanded] = useState(false);
   const toggle = tag => setSelection(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
   const chip = tag => <Chip key={tag} active={selection.includes(tag)} onClick={() => toggle(tag)}
     label={facName(locale, tag)} filterChip />;
