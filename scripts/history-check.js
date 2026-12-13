@@ -106,10 +106,48 @@ try {
     if (counts.join() !== [year, events, echoes].join()) throw new Error(label);
     console.log("  Yearbook", label);
   };
+  // A slash belongs to the focused Shadow DOM input, but remains a shortcut outside.
+  const query = book.locator("#query");
+  await query.press("/");
+  const search = page.locator(".ss-input");
+  if (await query.inputValue() !== "/" || await search.isVisible()) throw new Error("Yearbook slash intercepted");
+  await query.blur();
+  await page.keyboard.press("/");
+  await search.waitFor({timeout: 4000});
+  await page.keyboard.press("Escape");
+  await search.waitFor({state: "hidden", timeout: 4000});
+
+  // Five distinct provisional terms, including two with approximate dates.
+  await book.locator("#follow").selectOption("litingshen");
+  await book.locator("#follow").selectOption("chengduo");
+  await book.locator('[data-do="tab3"]').click();
+  const checkTerms = async (year, notes, flag) => {
+    await book.locator("#yearPick").selectOption(String(year));
+    for (const area of ["#workspace", "#watch"]) {
+      const labels = await book.locator(area + " [data-draft]").allTextContents();
+      const content = await book.locator(area).innerText();
+      if (labels.length !== notes.length || labels.some(label => label !== flag) ||
+          notes.some(note => !content.includes(note))) throw new Error("Yearbook review " + year + area + labels);
+    }
+  };
+  await checkTerms(750, ["入府年待核"], "待核");
+  await checkTerms(765, ["年份待核", "年表此条待定；月份待核"], "待核");
+  await checkTerms(768, ["年份待核", "衔名可换", "与唐遐同在一面城墙上"], "待核");
+  await book.locator("#yearPick").selectOption("765");
+  await book.locator('#workspace [data-do="whochengduo"]').first().click();
+  await book.locator(".sheet [data-draft]").first().waitFor({timeout: 4000});
+  await book.locator('[data-do="clearPins"]').first().click();
   await book.locator('[data-do="minwave"]').click({timeout: 6000});
   await expectCounts(765, 2, 49);
   await switchTo("English");
   await expectCounts(765, 2, 49);
+  await book.locator('[data-do="clearPins"]').first().click();
+  await book.locator("#follow").selectOption("litingshen");
+  await book.locator("#follow").selectOption("chengduo");
+  await book.locator('[data-do="tab3"]').click();
+  await checkTerms(765, ["Years unconfirmed", "month unconfirmed"], "Pending review");
+  await book.locator('[data-do="clearPins"]').first().click();
+  await book.locator('[data-do="minwave"]').click();
   await page.setViewportSize({width: 390, height: 844});
   await book.locator('[data-wave="766"]').click({timeout: 6000});
   await expectCounts(766, 0, 1);
