@@ -21,7 +21,9 @@ function App() {
     const done = () => setBulkReady(true)
     loadEnBulk().then(done, done)
   }, [locale, bulkReady])
-  const wikiReady = locale !== 'en' || bulkReady
+  // A language switch can finish preloading before this component's state catches up.
+  // Check the live binding too, so we keep the current view and its selection mounted.
+  const wikiReady = locale !== 'en' || bulkReady || enBulkReady
   /* 換膚不重掛：Wiki 自行訂閱皮膚（useSkin），整棵重渲染而不重建，
      篩選、檢索、輿圖動線、年表展開、閱讀位置一概不動（見 theme.js 換膚一節）。
      定場（夜景燭照）不隨膚，恆為原樣 */
