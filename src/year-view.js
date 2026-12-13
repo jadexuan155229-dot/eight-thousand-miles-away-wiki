@@ -180,7 +180,7 @@ function records(){
 }
 function geography(){
  let a=pool(),arr=uniq(a.flatMap(e=>e.l)).map(l=>[l,total(a,e=>e.l.includes(l))]).sort((a,b)=>b[1]-a[1])
- if(!a.length)return noCommon();let spots=[];let map=arr.map(([l,n],i)=>{let [v,x,z]=L[l],ox=(x-10)*.75,oy=(z-90)*.66,xx=ox,yy=oy,j=0
+ if(!a.length)return noCommon();let spots=[];let map=arr.map(([l,n],i)=>{let [,x,z]=L[l],ox=(x-10)*.75,oy=(z-90)*.66,xx=ox,yy=oy,j=0
  while(spots.some(([a,b])=>Math.hypot(xx-a,yy-b)<21)&&j<90){j++;xx=ox+Math.cos(j*2.4)*Math.sqrt(j)*5;yy=oy+Math.sin(j*2.4)*Math.sqrt(j)*5}
  spots.push([xx,yy])
  return '<g tabindex="0" role="button" data-do="loc'+l+'" aria-label="'+place(l)+' '+n+'" transform="translate('+xx+','+yy+')"><title>'+place(l)+' · '+n+'</title><circle r="'+(9+Math.sqrt(n)*2)+'" fill="var(--gold)" opacity=".16"/><circle r="8.4" fill="'+(markLocation(l)?'var(--seal)':'var(--panel)')+'" stroke="var(--gold)"/><text font-size="10" text-anchor="middle" y="3.3" fill="var(--ink)">'+(i+1)+'</text></g>'}).join('')
