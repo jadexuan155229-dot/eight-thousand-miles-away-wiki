@@ -154,8 +154,20 @@ try {
   await book.locator('[data-do="clearPins"]').first().click();
   await book.locator('[data-do="minwave"]').click({timeout: 6000});
   await expectCounts(765, 2, 49);
+  if (await book.locator(".strip").count() || await book.locator(".origin").count() !== 4 ||
+      await book.locator(".origin[open]").count() || await book.locator(".origin article").count() !== 49)
+    throw new Error("Source overview");
+  if (!(await book.locator(".year-line").innerText()).includes("二十年")) throw new Error("Source distance");
+  await book.locator('[data-do="fold"]').click();
+  await book.locator('[data-do="fold"]').click();
+  await book.locator('[data-do="jump:minsi765"]').click();
+  const death = book.locator("#origin-minsi765[open]");
+  if (await death.locator(".thread").count() !== 11 || await death.locator("article").count() !== 35)
+    throw new Error("Grouped threads");
+  await death.locator(".thread summary").first().click();
   await switchTo("English");
   await expectCounts(765, 2, 49);
+  await death.locator(".thread[open] article").first().waitFor({timeout: 4000});
   await checkType("article p", "Literata EN", "Yearbook", 14);
   await book.locator('[data-do="clearPins"]').first().click();
   await book.locator("#follow").selectOption("litingshen");
@@ -165,6 +177,9 @@ try {
   await book.locator('[data-do="clearPins"]').first().click();
   await book.locator('[data-do="minwave"]').click();
   await page.setViewportSize({width: 390, height: 844});
+  await book.locator("#contents > summary").click();
+  await book.locator('[data-do="jump:yanmen745"]').click({timeout: 4000});
+  await book.locator("#origin-yanmen745 article").waitFor({timeout: 4000});
   await book.locator('[data-wave="766"]').click({timeout: 6000});
   await expectCounts(766, 0, 1);
   await book.locator('[data-do="readB766"]').click({timeout: 6000});
