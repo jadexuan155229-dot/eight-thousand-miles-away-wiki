@@ -2,7 +2,7 @@ import { CHARACTERS, EVENTS, LOC_COORDS, TRACK_SUPPLEMENTS } from "./wiki-data";
 import { TENURES } from "./posts-data";
 import { SHOCKS, ECHOES } from "./echoes-data";
 import { charName, eventTitle, placeName } from "./i18n/content";
-import { tenureTitleTx } from "./i18n/posts-content";
+import { tenureTitleTx, tenureNoteTx } from "./i18n/posts-content";
 import { arcNoteText, modeText, shockTitle } from "./i18n/echoes-tx";
 
 // The chronology supplies the filing month. Notes qualify it without moving the entry.
@@ -27,6 +27,7 @@ export function yearRecords() {
   const T = TENURES.filter(t => t.y0 || t.y1).map(t => [
     t.who, t.y0, t.m0, t.y1, t.m1, t.kind,
     tenureTitleTx("zh", t)[0], tenureTitleTx("en", t)[0], !!t.approx?.length, t.post,
+    { draft: !!t.draft, zh: t.note, en: tenureNoteTx("en", t.note)[0] },
   ]);
   const L = Object.fromEntries(Object.entries(LOC_COORDS).map(([key, p]) =>
     [key, [placeName("en", key), p.x, p.y]]));

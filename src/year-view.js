@@ -120,9 +120,17 @@ function age(i){let [, ,b,d]=P[i];return b>y?tr('未生','Not yet born'):d&&d<y?
 const person=(i,sub='')=>btn('<span>'+name(i)+(sub?'<br><small>'+sub+'</small>':'')+'</span><small>'+age(i)+'</small> ›','who'+i,'person'+focusStyle(i))
 const uniq=a=>[...new Set(a)]
 const kind=k=>tr(k,({'正授':'Substantive','无名目':'Unofficial','代领':'Deputising','充任':'Appointed','差遣':'Assignment','署理':'Acting','停职':'Suspended','兼领':'Concurrent','暂任':'Temporary'})[k]||k)
+// Draft status is independent of unknown or inferred dates.
+function review(t, compact = false) {
+ const {draft, zh, en: english} = t[10]
+ if (compact && !draft) return ''
+ const note = tr(zh, english)
+ const flag = draft ? '<strong class="red" data-draft>'+tr('待核','Pending review')+'</strong>' : ''
+ return flag || note ? '<div class="sub">'+[flag, note && esc(note)].filter(Boolean).join(' · ')+'</div>' : ''
+}
 function role(t){let [,a,b,c,d,k,cn,eng,ap]=t
  let span=(n,m)=>n?n+(m?'.'+m:tr('（月未詳）',' (month ?)')):'?'
- return '<div class="entry"><div class="sub">'+span(a,b)+' — '+span(c,d)+(ap?' · '+tr('含推定','Approximate'):'')+'</div>'+tr(cn,eng)+'　<small>'+kind(k)+'</small></div>'}
+ return '<div class="entry"><div class="sub">'+span(a,b)+' — '+span(c,d)+(ap?' · '+tr('含推定','Approximate'):'')+'</div>'+tr(cn,eng)+'　<small>'+kind(k)+'</small>'+review(t)+'</div>'}
 let scope=0
 const linked=(e,i)=>e.c.includes(i)
 const matches=e=>pins.filter(i=>linked(e,i))
@@ -143,7 +151,7 @@ function roster(){
  if(!num)return controls+'<p class="hint">'+tr('選人即可並看任期、行跡與紀事，翻年保留名單。','Choose people to compare terms, locations and events across years.')+'</p>'
  let row=pins.map(i=>{
  let terms=posts().filter(t=>t[0]===i),ev=all.filter(e=>linked(e,i)),dead=P[i][3]&&P[i][3]<y
- return '<div class="wrow'+(dead?' past':'')+'"><div><strong>'+name(i)+'</strong><small>'+age(i)+'</small></div><div>'+ (terms.map(t=>tr(t[6],t[7])+' <small>'+kind(t[5])+(t[8]?' ≈':'')+(t[1]===null||t[3]===null?' ?':'')+'</small>').join('<br>')||(dead?'—':tr('本年無任期記錄','No recorded term')))+'</div><div>'+trail(i)+'</div><div><span>'+btn(ev.length+tr(' 事 ›',' entries ›'),'solo'+i,'link')+echoButton(i)+'</span>'+btn('×','pin'+i,'pin','aria-label="'+tr('移除','Remove ')+name(i)+'"')+'</div></div>'
+ return '<div class="wrow'+(dead?' past':'')+'"><div><strong>'+name(i)+'</strong><small>'+age(i)+'</small></div><div>'+ (terms.map(t=>tr(t[6],t[7])+' <small>'+kind(t[5])+(t[8]?' ≈':'')+(t[1]===null||t[3]===null?' ?':'')+'</small>'+review(t,true)).join('<br>')||(dead?'—':tr('本年無任期記錄','No recorded term')))+'</div><div>'+trail(i)+'</div><div><span>'+btn(ev.length+tr(' 事 ›',' entries ›'),'solo'+i,'link')+echoButton(i)+'</span>'+btn('×','pin'+i,'pin','aria-label="'+tr('移除','Remove ')+name(i)+'"')+'</div></div>'
  }).join('')
  let caps=[tr('人物 · 年差','Name · Diff. years'),tr('是歲相關任期','Terms this year'),tr('個人地點記錄','Personal locations'),tr('紀事與餘波','Entries & echoes')]
  return controls+'<div class="wrow wheader">'+caps.map(x=>'<small>'+x+'</small>').join('')+'</div>'+row+'<p class="hint">'+tr('*輿圖補點，不計入紀事。≈ 含推定，? 任期一端未詳。事數按全年提及計，點數字單看此人。','* Supplementary map point, not an event. ≈ Approximate. ? Open term. Select a count to read that person’s year.')+'</p>'

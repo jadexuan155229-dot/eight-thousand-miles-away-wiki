@@ -3441,7 +3441,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
     const onKey = (e) => {
       if (e.defaultPrevented || e.isComposing || e.altKey) return;
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey) && !e.shiftKey) { e.preventDefault(); setSearchOpen(true); }
-      else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !typing(document.activeElement)) { e.preventDefault(); setSearchOpen(true); }
+      else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.composedPath().some(typing)) { e.preventDefault(); setSearchOpen(true); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
