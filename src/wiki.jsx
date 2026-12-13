@@ -15,6 +15,7 @@ import NOVEL_MENTIONS from "virtual:novel-mentions";
 import { SEAL_SVG_FILE } from "./seals";
 import { sortEvents, CN_MONTH, eraOf, ERA_NOTES, ERA_NOTES_EN, englishEraOf, eraZhToEn, eraOfYM } from "./era";
 import NovelReader from "./novel-reader";
+import Yearbook from "./yearbook";
 import Echoes from "./echoes";
 import Posts from "./posts";
 import About from "./about";
@@ -3423,7 +3424,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
       if (sh) parts.push(shockTitle(locale, sh));
     }
     if (tab === "posts" && route.fac) parts.push(facName(locale, route.fac));
-    const page = { chars: "人物檔案", posts: "編制", timeline: "事件年表", map: "山河輿圖", network: "行星關係圖", community: "群像網絡", echoes: "餘波", novel: "文庫", about: en ? "關於" : "凡例", copyright: "版權與引用" }[tab];
+    const page = { chars: "人物檔案", posts: "編制", timeline: "事件年表", yearbook: "是歲", map: "山河輿圖", network: "行星關係圖", community: "群像網絡", echoes: "餘波", novel: "文庫", about: en ? "關於" : "凡例", copyright: "版權與引用" }[tab];
     document.title = tab === "chars" && parts.length === 0 ? SITE_TITLE[en ? "en" : "zh"] : `${[...parts, t(page)].join(" · ")} | ${site}`;
   }, [tab, openChar, route.novelPath, route.shock, route.fac, locale]); // eslint-disable-line react-hooks/exhaustive-deps -- en、t 皆由 locale 定
   const setTab = (k) => nav({ tab: k });
@@ -3537,7 +3538,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
           {/* 頁籤另包一層 .nav-tabs：桌面與中文 display: contents，排版一如其舊；
               手機英文（< 600px）作一行橫滑，右緣漸隱，「卷首／語言／紙色」另起一行（見 index.css） */}
           <div className="nav-tabs" ref={navTabsRef}>
-          {[["chars", "人物檔案"], ["timeline", "事件年表"], ["map", "山河輿圖"], ["network", "行星關係圖"], ["community", "群像網絡"], ["echoes", "餘波"], ["novel", "文庫"], ["about", en ? "關於" : "凡例"]].map(([k, label]) => (
+          {[["chars", "人物檔案"], ["timeline", "事件年表"], ["yearbook", "是歲"], ["map", "山河輿圖"], ["network", "行星關係圖"], ["community", "群像網絡"], ["echoes", "餘波"], ["novel", "文庫"], ["about", en ? "關於" : "凡例"]].map(([k, label]) => (
             <button key={k} onClick={() => setTab(k)} aria-current={tab === k || (k === "chars" && tab === "posts") ? "page" : undefined}
               style={{ fontFamily: "JingHuaLaoSong", fontSize: 15, padding: "8px 18px", background: "none", border: "none", borderBottom: tab === k || (k === "chars" && tab === "posts") ? `2px solid ${T.accent}` : "2px solid transparent", color: tab === k || (k === "chars" && tab === "posts") ? T.ink : T.muted, cursor: "pointer" }}>
               {t(label)}
@@ -3582,6 +3583,7 @@ export default function Wiki({ onOpenLanding, landingOpen }) {
             )}
           </>
         )}
+        {tab === "yearbook" && <Yearbook locale={locale} skin={skin} />}
         {tab === "timeline" && <Timeline onOpenChar={setOpenChar} onOpenEcho={(shock) => nav({ tab: "echoes", char: null, shock, who: null })}
           focus={jump?.kind === "event" ? jump : null} onFocused={jumpDone} />}
         {tab === "network" && <Planetary onOpenChar={setOpenChar} />}

@@ -95,6 +95,30 @@ try {
   await page.reload({ waitUntil: "networkidle" }); await settle(); await checkCopyright("en");
   await back(); await check("copyright back");
   await forward(); await checkCopyright("en");
+  // Yearbook: switch languages without losing the date or the selection.
+  await open("#/yearbook");
+  const book = page.locator("#book");
+  const expectCounts = async (year, events, echoes) => {
+    const bar = book.locator('[data-wave="' + year + '"][aria-current="true"]');
+    await bar.waitFor({timeout: 6000});
+    const label = await bar.getAttribute("aria-label");
+    const counts = label.match(/[0-9]+/g).map(Number);
+    if (counts.join() !== [year, events, echoes].join()) throw new Error(label);
+    console.log("  Yearbook", label);
+  };
+  await book.locator('[data-do="minwave"]').click({timeout: 6000});
+  await expectCounts(765, 2, 49);
+  await switchTo("English");
+  await expectCounts(765, 2, 49);
+  await page.setViewportSize({width: 390, height: 844});
+  await book.locator('[data-wave="766"]').click({timeout: 6000});
+  await expectCounts(766, 0, 1);
+  await book.locator('[data-do="readB766"]').click({timeout: 6000});
+  if (await book.locator("#workspace article").count() !== 1) throw new Error("Echo count");
+  if (await book.evaluate(el => el.scrollWidth > el.clientWidth + 1)) throw new Error("Yearbook overflow");
+  await nav("timeline");
+  await back();
+  await book.waitFor({timeout: 6000});
 } finally {
   await browser.close();
   await server.close();
