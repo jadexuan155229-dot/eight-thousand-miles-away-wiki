@@ -98,6 +98,21 @@ try {
   // Yearbook: switch languages without losing the date or the selection.
   await open("#/yearbook");
   const book = page.locator("#book");
+  // Verify the yearbook shadow tree uses the same hosted faces as the site.
+  const checkType = async (selector, family, sample, maxSize) => {
+    const result = await book.locator(selector).first().evaluate(async (el, { family, sample }) => {
+      const style = getComputedStyle(el);
+      const faces = await document.fonts.load(style.fontSize + ' "' + family + '"', sample);
+      return { face: style.fontFamily, size: parseFloat(style.fontSize), loaded: faces.length };
+    }, { family, sample });
+    if (!result.face.startsWith(family) && !result.face.startsWith('"' + family + '"'))
+      throw new Error("Unexpected Yearbook font " + result.face);
+    if (!result.loaded || result.size > maxSize) throw new Error("Yearbook type " + JSON.stringify(result));
+    console.log("  Yearbook", selector, family, result.size);
+  };
+  await checkType("h1", "HuiwenZhengKai", "是歲", 36);
+  await checkType(".tabs button", "JingHuaLaoSong", "紀事", 15);
+  await checkType("article p", "HuiwenZhengKai", "年", 15);
   const expectCounts = async (year, events, echoes) => {
     const bar = book.locator('[data-wave="' + year + '"][aria-current="true"]');
     await bar.waitFor({timeout: 6000});
@@ -141,6 +156,7 @@ try {
   await expectCounts(765, 2, 49);
   await switchTo("English");
   await expectCounts(765, 2, 49);
+  await checkType("article p", "Literata EN", "Yearbook", 14);
   await book.locator('[data-do="clearPins"]').first().click();
   await book.locator("#follow").selectOption("litingshen");
   await book.locator("#follow").selectOption("chengduo");
