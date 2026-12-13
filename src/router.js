@@ -3,7 +3,7 @@
    哈希為唯一事實源：頁籤、檔案彈窗、文庫章節均由此派生，
    刷新不丟、鏈接可分享、瀏覽器前進後退可用。
    體例：
-     #/<頁籤>            chars / posts / timeline / map / network / community / echoes / novel
+     #/<頁籤>            chars / posts / timeline / yearbook / map / network / community / echoes / novel
                          （posts＝人物檔案之「編制」子視圖，導航上仍亮「人物檔案」）
      #/<頁籤>/<人物id>    非文庫頁籤第二段＝打開的檔案彈窗
      #/posts[/<門派>][/<人物id>]   編制圖：門派段用拼音（cangyun / tiance / tangjun），
@@ -14,7 +14,7 @@
      #/about             英文版之 About 頁（中文導航不列；見 about.jsx）
    未知頁籤回落 chars；文庫路徑不編碼人物（入文庫即收檔案彈窗）。
    ============================================================ */
-export const TABS = ["chars", "posts", "timeline", "map", "network", "community", "echoes", "novel", "about", "copyright"];
+export const TABS = ["chars", "posts", "timeline", "yearbook", "map", "network", "community", "echoes", "novel", "about", "copyright"];
 /* 編制圖門派 ↔ 哈希段。人物 id 不得與此重名（check-data 校驗） */
 export const POST_FAC_SLUG = { 苍云: "cangyun", 天策: "tiance", 唐军: "tangjun" };
 const SLUG_FAC = Object.fromEntries(Object.entries(POST_FAC_SLUG).map(([f, s]) => [s, f]));
